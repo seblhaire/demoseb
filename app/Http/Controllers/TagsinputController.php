@@ -4,10 +4,10 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Tablecontent;
-use Seblhaire\Tagsinput\TagsinputHelper;
+use Seblhaire\Tagsinput\Facades\TagsinputHelper;
 use \Seblhaire\Autocompleter\Utils;
 use Seblhaire\MenuAndTabUtils\MenuUtils;
-use Seblhaire\Autocompleter\AutocompleterRequest;
+use Seblhaire\Autocompleter\Requests\AutocompleterRequest;
 
 class TagsinputController extends Controller
 {
@@ -53,7 +53,7 @@ class TagsinputController extends Controller
         ],
       ]
     ]);
-    return view('tagsinput', [
+    return view('tags.' . $type, [
       'title' => 'Tags input',
       'type' => $type,
       'mainmenu' => $this->mainmenu->setCurrent('packages-topmenu'),

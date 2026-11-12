@@ -3,11 +3,11 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Seblhaire\Autocompleter\AutocompleterHelper;
+use Seblhaire\Autocompleter\Facades\AutocompleterHelper;
 use App\Models\Tablecontent;
-use \Seblhaire\Autocompleter\Utils;
+use \Seblhaire\Autocompleter\Classes\Utils;
 use App\Utils\Countries;
-use Seblhaire\Autocompleter\AutocompleterRequest;
+use Seblhaire\Autocompleter\Requests\AutocompleterRequest;
 
 
 // https://www.tutorialspoint.com/how-to-create-an-autocomplete-with-javascript

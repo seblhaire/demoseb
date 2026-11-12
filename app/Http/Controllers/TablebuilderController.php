@@ -2,12 +2,17 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use Seblhaire\TableBuilder\TableBuilderHelper;
+use Seblhaire\TableBuilder\TableDataBuilderRequest;
 use Seblhaire\MenuAndTabUtils\MenuUtils;
 
 use App\Models\Tablecontent;
 use App\Utils\Countries;
+
+use Carbon\Carbon;
+use Seblhaire\DateRangePickerHelper\DateRangePickerHelper;
+use App\Http\Requests\TablebuilderGetRequest;
+use App\Http\Requests\TablebuilderPostRequest;
 
 class TablebuilderController extends Controller
 {
@@ -16,28 +21,28 @@ class TablebuilderController extends Controller
    *
    * @return View
    */
-  public function index($type = 'dynamic')
+  public function index(TablebuilderGetRequest $request, $type = 'dynamic')
   {
+    dd($request->validated());
+    $datepicker = null;
     if ($type == 'dynamic'){
       // Fist table: contains every column type. Retrieves data from a database contained in memory
       $oTable = TableBuilderHelper::initTable('tabtest', route("tableload"), array(
-          'buttons' => [ //buttons below table
-              [
-                  'id' => 'toto',
-                  'em' => 'fas fa-search',
-                  'action' => "multiselect", //js action triggered
-                  'text' => 'Test multselect'
-              ]
-          ],
+          'updateurl' => true,
           'itemsperpage' => 20,
           'eltsPerPageChngCallback' => 'eltspagechanged', // js function triggered when elements per page changed
           'aftertableload' => 'aftertableload', // js function: callback after table load
-      ));
+          'customprintdatacard' => 'cardcontent', // js callback function to build card
+          'addselectline' => true,
+          'buildfilters' => true,
+          'paramsFunction' => 'doParams',
+      ), $request);
       // add columns
       $oTable->addColumn(TableBuilderHelper::initColumn('numeric', 'id', array(
           'title' => 'Id',
           'completetitle' => 'Employee id',
-          'sortable' => true
+          'sortable' => true,
+          'cardcontentclass' => 'boldcarditem'
       )));
       $oTable->addColumn(TableBuilderHelper::initColumn('data', 'lastname', array(
           'title' => 'Last name',
@@ -51,12 +56,13 @@ class TablebuilderController extends Controller
       )));
       $oTable->addColumn(TableBuilderHelper::initColumn('date', 'birthday', array(
           'title' => 'Birth date',
-          'format' => "yyyy-MM-DD", // date format in moment.js format
+          'format' => "yyyy-MM-dd", // date format in moment.js format
           'sortable' => true
       )));
       $oTable->addColumn(TableBuilderHelper::initColumn('image', 'avatar', array(
           'title' => 'Avatar',
-          'tag' => 'img'
+          'tag' => 'img',
+          'imgclass' => 'avatar',
       )));
       $oTable->addColumn(TableBuilderHelper::initColumn('mail', 'email', array(
           'title' => 'Email',
@@ -70,7 +76,7 @@ class TablebuilderController extends Controller
           'title' => 'Wages',
           'decimals' => 2,
           'thousandsep' => "'",
-          'currency' => '$',
+          'currency' => '€',
           'currencyposafter' => false, //currency symbol before amount
           'decimalsep' => '.'
       )));
@@ -97,19 +103,31 @@ class TablebuilderController extends Controller
       )));
       // actions
       $oTable->addColumn(TableBuilderHelper::initColumn('action', 'actions', array(
-          'title' => 'Actions',
           'actions' => array(
               [
                   'em' => 'far fa-edit',
                   'text' => 'Edit',
                   'js' => "edit"
-              ]
+              ], 
+              ['em' => 'fa fa-trash', 'text' => 'Effacer article', 'js' => "del"]
           )
       )));
+      $start = new Carbon('6 days ago');
+      $end = new Carbon;
+      $max = $end;
+      $min = null;
+      $calId = 'tableCal';
+      $initstart = $start->format(config('daterangepickerhelper.default.carboninputdate'));;
+      $initend = $end->format(config('daterangepickerhelper.default.carboninputdate'));;
+      $datepicker = DateRangePickerHelper::init($calId, $start, $end, $min, $max, [
+        'formlabel' => 'Dates:',
+        'drops' => 'down',
+         'apply.daterangepicker' => $oTable->outputReload()
+      ]);
     }
     else if ($type == 'static'){
       // Second table. Gets static data that can be sorted, paginated and filtered by search criteria
-      $oTable = TableBuilderHelper::initTable('tabtest2', route("tableload2"));
+      $oTable = TableBuilderHelper::initTable('tabtest2', route("tableload2"), []);
       $oTable->addColumn(TableBuilderHelper::initColumn('data', 'country', array(
           'title' => 'Country',
           'sortable' => true,
@@ -151,24 +169,25 @@ class TablebuilderController extends Controller
       ]
     ]);
 
-    return view('tablebuilder', array(
+    return view('tables.' . $type, array(
         'title' => 'Table builder',
         'type' => $type,
         'mainmenu' => $this->mainmenu->setCurrent('packages-topmenu'),
         'rightmenu' => $this->rightmenu,
         'oTable' => $oTable,
-        'sidemenu' => $sidemenu->setCurrent($type . "-menu")
+        'sidemenu' => $sidemenu->setCurrent($type . "-menu"),
+        'datepicker' => $datepicker
     ));
   }
 
   /**
    * builds table data for dynamic tables
    *
-   * @param Request $request
+   * @param TableDataBuilderRequest $request
    *            request object sent to controller
    * @return Json object
    */
-  public function loadTable(Request $request)
+  public function loadTable(TablebuilderPostRequest $request)
   {
       $test = new Tablecontent(); // inits database
       $oTable = TableBuilderHelper::initDataBuilder($request); // init table data builder object
@@ -189,17 +208,16 @@ class TablebuilderController extends Controller
           ]); // dummy example function to issue true or false
           return $collection->random();
       });
-      /*
       // adds a field to data to set certain data line in red
       $oTable->addMethodToDisplay(config('tablebuilder.table.rowcontextualtrigger'), function ($user) {
           // set a special color for row where user has a big wage
-          if ($user->wage > 10000) {
-              return 'table-danger';
+          if ($user->wage > 13000) {
+              return 'highlight-table';
           }
           return '';
-      });*/
+      });
       // Adds a footer after table data, for example global figures, totals etc
-      $oTable->setFooter('Total lines: ' . $test->count());
+      $oTable->setFooter('This is my footer');
       // return data for table
       return $oTable->output();
   }
@@ -207,11 +225,11 @@ class TablebuilderController extends Controller
   /**
    * builds table data for static tables
    *
-   * @param Request $request
+   * @param TableDataBuilderRequest $request
    *            request object sent to controller
    * @return Json object
    */
-  public function loadTable2(Request $request)
+  public function loadTable2(TableDataBuilderRequest $request)
   {
       $oTable = TableBuilderHelper::initDataBuilder($request);
       // gets static data and builds datas

@@ -9,6 +9,7 @@ use Seblhaire\DateRangePickerHelper\DateRangePickerHelper;
 use Seblhaire\Tagsinput\TagsinputHelper;
 use Seblhaire\Uploader\UploaderHelper;
 use Seblhaire\MenuAndTabUtils\MenuUtils;
+use Seblhaire\Formsbootstrap\FormFacade as Form;
 
 class FormsbootstrapController extends Controller
 {
@@ -126,7 +127,7 @@ class FormsbootstrapController extends Controller
         ],
       ]
     ]);
-    return view('formsbootstrap', [
+    return view('formsbootstrap.'. $type, [
         'type' => $type,
         'mainmenu' => $this->mainmenu->setCurrent('packages-topmenu'),
         'rightmenu' => $this->rightmenu,
@@ -136,7 +137,8 @@ class FormsbootstrapController extends Controller
         'countries' => $countries,
         'uploader' => $uploader,
         'content' => $type == 'editor' ? $this->loremipsum() : '',
-        'sidemenu' => $sidemenu->setCurrent($type . '-menu')
+        'sidemenu' => $sidemenu->setCurrent($type . '-menu'),
+        'zone' => config('daterangepickerhelper.default.zone')
     ]);
   }
 

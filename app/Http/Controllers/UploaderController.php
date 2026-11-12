@@ -39,7 +39,7 @@ class UploaderController extends Controller
           'Uploader',//label
           route('fileupload2'), // route for file prodessing
           [
-            'filecontainer' => 'UploadedFileContainerExt', // class of object containing files replaces default class
+            'filecontainer' => 'window.UploadedFileContainerExt', // class of object containing files replaces default class
             'multiple' => true, // multiple files can be uploaded,
             'maxfilesizek' => 1024, // max file size
             'path' => '/uploads', // folder in storage where files must be uploaded
@@ -57,7 +57,7 @@ class UploaderController extends Controller
           'Uploader',//label
           route('fileupload'), // route for file prodessing
           [
-            'filecontainer' => 'UploadedFileContainerExt',
+            'filecontainer' => 'window.UploadedFileContainerExt',
             'maxfilesizek' => 1024, // max file size
             'multiple' => true, // multiple files can be uploaded
             'path' => '/uploads', // folder in storage where files must be uploaded
@@ -70,7 +70,7 @@ class UploaderController extends Controller
           'Uploader 2',//label
           route('fileupload'), // route for file prodessing
           [
-            'filecontainer' => 'UploadedFileContainerExt',
+            'filecontainer' => 'window.UploadedFileContainerExt',
             'maxfilesizek' => 1024, // max file size
             'path' => '/uploads', // folder in storage where files must be uploaded
             'storagename' => 'public', // file storage
@@ -85,8 +85,8 @@ class UploaderController extends Controller
           'Uploader',//label
           route('fileupload'), // route for file prodessing
           [
-            'hidden' => true, // uploader is invisible when inited
-            'filecontainer' => 'UploadedFileContainerExt',
+            'hidden' => true, // uploader and label is invisible when inited
+            'filecontainer' => 'window.UploadedFileContainerExt',
             'maxfilesizek' => 1024, // max file size
             'path' => '/uploads', // folder in storage where files must be uploaded
             'storagename' => 'public', // file storage
@@ -99,7 +99,7 @@ class UploaderController extends Controller
           route('fileupload'), // route for file prodessing
           [
             'hiddenuploader' => true, // uploader is invisible when inited
-            'filecontainer' => 'UploadedFileContainerExt',
+            'filecontainer' => 'window.UploadedFileContainerExt',
             'maxfilesizek' => 1024, // max file size
             'path' => '/uploads', // folder in storage where files must be uploaded
             'storagename' => 'public', // file storage
@@ -160,7 +160,7 @@ class UploaderController extends Controller
         ],
       ]
     ]);
-    return view('uploader', [
+    return view('uploader.' . $type, [
         'title' => 'Uploader',
         'type' => $type,
         'mainmenu' => $this->mainmenu->setCurrent('packages-topmenu'),

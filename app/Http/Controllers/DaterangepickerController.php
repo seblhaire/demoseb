@@ -27,15 +27,15 @@ class DaterangepickerController extends Controller
     $initstart = null;
     $initend = null;
     // function content to display date returned by single calendar
-    $applysimple = "\$('#datesingle').val(picker.startDate.format('" . config('daterangepickerhelper.default.momentinputdate') . "'));";
+    $applysimple = "$('#datesingle').val(picker.startDate.toFormat('" . config('daterangepickerhelper.default.luxoninputdate') . "'));";
     // function content to display date returned by single calendar with time
-    $applysimpletime = "\$('#datesingle').val(picker.startDate.format('" . config('daterangepickerhelper.default.momentinputdatetime') . "'));";
+    $applysimpletime = "$('#datesingle').val(picker.startDate.toFormat('" . config('daterangepickerhelper.default.luxoninputdatetime') . "'));";
     // function content to display date returned by double calendar
-    $applydouble = "\$('#datestart').val(picker.startDate.format('" . config('daterangepickerhelper.default.momentinputdate')
-      . "'));\n\$('#dateend').val(picker.endDate.format('" . config('daterangepickerhelper.default.momentinputdate') . "'));";
+    $applydouble = "$('#datestart').val(picker.startDate.toFormat('" . config('daterangepickerhelper.default.luxoninputdate')
+      . "'));\n$('#dateend').val(picker.endDate.toFormat('" . config('daterangepickerhelper.default.luxoninputdate') . "'));";
     // function content to display date returned by double calendar with time
-    $applydoubletime = "\$('#datestart').val(picker.startDate.format('" . config('daterangepickerhelper.default.momentinputdatetime')
-        . "'));\n\$('#dateend').val(picker.endDate.format('" . config('daterangepickerhelper.default.momentinputdatetime') . "'));";
+    $applydoubletime = "$('#datestart').val(picker.startDate.toFormat('" . config('daterangepickerhelper.default.luxoninputdatetime')
+        . "'));\n$('#dateend').val(picker.endDate.toFormat('" . config('daterangepickerhelper.default.luxoninputdatetime') . "'));";
     switch($type){
       case 'simple' :// single calendar
           $today = new Carbon;
@@ -54,14 +54,18 @@ class DaterangepickerController extends Controller
           $calId = 'numCal2';
           $formatsimple = config('daterangepickerhelper.default.momentinputdatetime');
           $initsingle = $today->format(config('daterangepickerhelper.default.carboninputdatetime'));
-          $cal = DateRangePickerHelper::init($calId, $today, $today, null, null, [
+          if ($lang = 'en'){
+            $time = ['timePicker' => true];
+          } else {
+            $time = ['timePicker24Hour' => true];
+          }
+          $cal = DateRangePickerHelper::init($calId, $today, $today, null, null, array_merge([
             'singleDatePicker' => true,
             'drops' => 'down',
             'formlabel' => 'Date:',
-            'timePicker' => true, // hour + minutes
             'usehiddeninputs' => false,
             'apply.daterangepicker' => $applysimpletime
-          ]);
+          ], $time));
           break;
       case 'double' : // double calendar
           $start = new Carbon('6 days ago');
@@ -85,14 +89,18 @@ class DaterangepickerController extends Controller
           $min = null;
           $calId = 'logCal2';
           $initstart = $start->format(config('daterangepickerhelper.default.carboninputdatetime'));;
-          $initend = $end->format(config('daterangepickerhelper.default.carboninputdatetime'));;
-          $cal2 = DateRangePickerHelper::init($calId, $start, $end, $min, $max, [
+          $initend = $end->format(config('daterangepickerhelper.default.carboninputdatetime'));
+          if ($lang = 'en'){
+            $time = ['timePicker' => true];
+          } else {
+            $time = ['timePicker24Hour' => true];
+          }
+          $cal2 = DateRangePickerHelper::init($calId, $start, $end, $min, $max, array_merge([
             'formlabel' => 'Dates:',
             'drops' => 'down',
-            'timePicker' => true,
             'usehiddeninputs' => false,
             'apply.daterangepicker' => $applydoubletime
-          ]);
+          ], $time));
           break;
       case 'twocals' : // two calendars on same page
           $start = new Carbon('6 days ago');
@@ -108,13 +116,17 @@ class DaterangepickerController extends Controller
             'apply.daterangepicker' => $applysimple
           ]);
           $calId = 'numCal2';
-          $cal2 = DateRangePickerHelper::init($calId, $start, $end, null, null, [
+          if ($lang = 'en'){
+            $time = ['timePicker' => true];
+          } else {
+            $time = ['timePicker24Hour' => true];
+          }
+          $cal2 = DateRangePickerHelper::init($calId, $start, $end, null, null, array_merge([
             'drops' => 'down',
             'formlabel' => 'Dates:',
-            'timePicker' => true,
             'usehiddeninputs' => false,
             'apply.daterangepicker' => $applydoubletime
-          ]);
+          ], $time));
           $initsingle = $end->format(config('daterangepickerhelper.default.carboninputdate'));
           $initstart = $start->format(config('daterangepickerhelper.default.carboninputdatetime'));;
           $initend = $end->format(config('daterangepickerhelper.default.carboninputdatetime'));;
@@ -135,14 +147,18 @@ class DaterangepickerController extends Controller
           $start = new Carbon('2 month ago');
           $end = new Carbon;
           $calId = 'numCal2';
-          $cal2 = DateRangePickerHelper::init($calId, $start, $end, null, null, [
+          if ($lang = 'en'){
+            $time = ['timePicker' => true];
+          } else {
+            $time = ['timePicker24Hour' => true];
+          }
+          $cal2 = DateRangePickerHelper::init($calId, $start, $end, null, null, array_merge([
             'drops' => 'down',
             'formlabel' => 'Dates:',
-            'timePicker' => true,
             "timePickerSeconds" => true,
             'usehiddeninputs' => true,
             'apply.daterangepicker' => "displayhiddeninputs();"
-          ]);
+          ], $time));
           break;
     }
     $sidemenu = MenuUtils::init('daterangepicker-menu', [ //see MenuUtilsController for details

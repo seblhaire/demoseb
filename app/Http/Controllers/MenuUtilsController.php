@@ -12,6 +12,7 @@ class MenuUtilsController extends Controller
   public function index($type = 'simplenav')
   {
     if ($type == 'simplenav'){
+      $view = 'menus.simple';
       $element = MenuUtils::init('simple-nav', // main nav id
       [
         'current' => 'link1', // sets current ative element
@@ -56,6 +57,7 @@ class MenuUtilsController extends Controller
       ]);
     }
     elseif ($type == 'verticalnav'){
+      $view = 'menus.vertical';
       $element = MenuUtils::init('vertical-nav', //main nav id
       [
         'ulclass' => 'nav flex-column', // main class
@@ -98,6 +100,7 @@ class MenuUtilsController extends Controller
       ]);
     }
     elseif ($type == 'breadcrumbnav'){
+      $view = 'menus.breadcrumb';
       $element = BreadcrumbUtils::init('breadcrumb-nav', //main nav id
       [
         'menu' => [
@@ -117,6 +120,7 @@ class MenuUtilsController extends Controller
       ]);
     }
     elseif ($type == 'htmltab'){
+      $view = 'tabs.htmltab';
       $element = TabUtils::init('tabs-1', // main tab id
       [
         'current' => 'tab1', // sets current ative element
@@ -143,6 +147,7 @@ class MenuUtilsController extends Controller
       ]);
     }
     elseif ($type == 'viewtab'){
+      $view = 'tabs.viewtab';
       $element = TabUtils::init('tabs-2',  // main tab id
       [
         'current' => 'tab5', // sets current ative element
@@ -179,6 +184,7 @@ class MenuUtilsController extends Controller
       ]);
     }
     elseif ($type == 'editortab'){
+      $view = 'tabs.editortab';
       $element = TabUtils::init('editors',  // main tab id
       [
         'current' => 'english', // sets current ative element
@@ -251,7 +257,7 @@ class MenuUtilsController extends Controller
         ],
       ]
     ]);
-    return view('menuutils', [
+    return view($view, [
         'title' => 'Menu and Tab Utils',
         'type' => $type,
         'mainmenu' => $this->mainmenu->setCurrent('packages-topmenu'),

@@ -1,3 +1,16 @@
+@extends('layout')
+
+@section('title', $title)
+@section('description', "Demo site of Laravel package FormsBootstrap, developped by Sébastien L'haire")
+@section('content')
+<div class="row">
+  <div class="col-sm-3">
+      {!! $sidemenu !!}
+  </div>
+    <div class="col-sm-9">
+      <h3>{{ $title }}</h3>
+      @include('formsbootstrap.lead')
+
 <h3>Password input</h3>
 <h4>Single input</h4>
 <p>In this example we submit two inputs to our form:</p>
@@ -32,22 +45,32 @@ form.</p>
   'validate' => true // password is both required and validated
 ]) !!}
 </code></pre>
-<p>Output:<br/><code>
-  {!! nl2br(htmlspecialchars(Form::bsPassword(['required' => true, 'id' => 'pass1', 'validate' => false]))) !!}<br/>
-  {!! nl2br(htmlspecialchars(Form::bsPassword(['labeltext' =>'Password with validation', 'id' => 'pass2', 'validate' => true]))) !!}
-</code></p>
-<br/><br/>
 {!! Form::bsOpen(['id' => 'form_password', 'action' => route('formsbootstrap_processform'), 'ajaxcallback' => 'processform']) !!}
-{!! Form::bsPassword([
+@php
+$pass1 = Form::bsPassword([
   'required' => true, // password is required
   'id' => 'pass1', // field id and name
   'validate' => false //no password rules check, e.g. if used to enter user pass for identification
-  ]) !!}
-{!! Form::bsPassword([
+]);
+$pass2 = Form::bsPassword([
   'labeltext' =>'Password with validation',
   'id' => 'pass2',
   'validate' => true // password is both required and validated
-  ]) !!}
+]);
+@endphp
+<p>Output:<br/><code>
+{!! nl2br(htmlspecialchars($pass1)) !!}<br/>
+{!! nl2br(htmlspecialchars(Form::bsPassword(['labeltext' =>'Password with validation', 'id' => 'pass2', 'validate' => true]))) !!}
+&lt;script type="text/javascript"&gt;<br/>
+$(document).ready(function(){<br/>
+    {!! str_replace('})', '<br/>})', str_replace('({', '({<br/>', str_replace(', ', ',<br/>', Form::printJsById('pass1')))) !!}<br/>
+    {!! str_replace('})', '<br/>})', str_replace('({', '({<br/>', str_replace(', ', ',<br/>', Form::printJsById('pass2')))) !!}<br/>
+});<br/>
+&lt;/script&gt;
+</code></p>
+<br/><br/>
+{!!  $pass1 !!}
+{!!  $pass2 !!}
 {!! Form::bsClose() !!}
 <br/><br/>
 <h4>Password with confirm</h4>
@@ -56,16 +79,35 @@ form.</p>
   true or false; therefore you may tray several time to validate form.
   You can also disable password generation
   and/or diplay password option.</p>
+{!! Form::bsOpen(['id' => 'form_password2', 'action' => route('formsbootstrap_processform'), 'ajaxcallback' => 'processform']) !!}
+@php
+$pass = Form::bsPasswordWithConfirm([
+  'checkoldpassurl' => route('formsbootstrap_checkoldpass'), // route used to verify old password
+]);
+@endphp
 <pre><code>
 @{!! Form::bsPasswordWithConfirm(['checkoldpassurl' => route('formsbootstrap_checkoldpass')]) !!}
 </code></pre>
 <p>Output:<br/><code>
-{!! nl2br(htmlspecialchars(Form::bsPasswordWithConfirm(['checkoldpassurl' => route('formsbootstrap_checkoldpass')]))) !!}
+{!! nl2br(htmlspecialchars($pass)) !!}
+&lt;script type="text/javascript"&gt;<br/>
+$(document).ready(function(){<br/>
+    {!! str_replace('})', '<br/>})', str_replace('({', '({<br/>', str_replace(', ', ',<br/>', Form::printJsById('password')))) !!}<br/>
+});<br/>
+&lt;/script&gt;
 </code></p>
 <br/><br/>
-{!! Form::bsOpen(['id' => 'form_password2', 'action' => route('formsbootstrap_processform'), 'ajaxcallback' => 'processform']) !!}
-{!! Form::bsPasswordWithConfirm([
-  'checkoldpassurl' => route('formsbootstrap_checkoldpass'), // route used to verify old password
-  ]) !!}
+{!! $pass !!}
 {!! Form::bsClose() !!}
 @include('formsbootstrap.result')
+
+</div>
+</div>
+@endsection
+@section('js')
+@include('formsbootstrap.processform')
+@endsection
+@section('docreadyjs')
+@include('formsbootstrap.emptyresults')
+{!! Form::printJs() !!}
+@endsection

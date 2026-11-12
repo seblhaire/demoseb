@@ -1,6 +1,14 @@
-<?php
-use Seblhaire\Formsbootstrap\FormsBootstrapUtils;
-?>
+@extends('layout')
+@section('title', $title)
+@section('description', "Demo site of Laravel package MenuUtils, developped by Sébastien L'haire")
+@section('content')
+<div class="row">
+  <div class="col-sm-3">
+      {!! $sidemenu !!}
+    </div>
+    <div class="col-sm-9">
+      <h3>{{ $title }}</h3>
+@include('menus.lead')
 <!-- page to be inserted in main demo page-->
 <h5>Tabs with editor</h5>
 <p>Here we build tabs included in a form. Each tab contains two fields that are
@@ -11,10 +19,6 @@ use Seblhaire\Formsbootstrap\FormsBootstrapUtils;
   parameters:</p>
 <br/>
 {!! Form::bsOpen(['id' => 'form_textarea', 'action' => route('formsbootstrap_processform'), 'ajaxcallback' => 'processform']) !!}
-<script type="text/javascript">
-// here we create a variable to set the editors. To be placed outside tabs
-    var editorConfig = {!! Form::validateEditorParams() !!};
-</script>
 <br/>
 {!! $element !!}
 {!! Form::bsClose() !!}
@@ -26,13 +30,6 @@ use Seblhaire\Formsbootstrap\FormsBootstrapUtils;
     <textarea class="form-control" id="result" name="result" style="height:500px"></textarea>
   </div>
 </div>
-<script>
-  var processform = function(data){
-    oldres = jQuery('#result').val() + (jQuery('#result').val() != '' ? "\n\n" : "");
-    jQuery('#result').val(oldres + data.formcontent);
-    return data.message;
-  };
-</script>
 <br/><br/>
 <h4>Implementation</h4>
 <pre><code>
@@ -58,3 +55,19 @@ $element = TabUtils::init('editors',  // main tab id
 return view('template', ['element' => $element]);
 </code></pre>
 <p>Then just insert the variable in the appropriate section in your view: <code>@{!! $element !!}</code></p>
+<br/>
+</div>
+</div>
+@endsection
+@section('js')
+// here we create a variable to set the editors. To be placed outside tabs
+var editorConfig = {!! Form::validateEditorParams() !!};
+var processform = function(data){
+    oldres = $('#result').val() + ($('#result').val() != '' ? "\n\n" : "");
+    $('#result').val(oldres + data.formcontent);
+    return data.message;
+  };
+@endsection
+@section('docreadyjs')
+{!! Form::printJs() !!}
+@endsection

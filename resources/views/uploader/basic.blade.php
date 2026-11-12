@@ -1,9 +1,22 @@
+@extends('layout')
+
+@section('title', $title)
+@section('description', "Demo site of Laravel package Uploader, developped by Sébastien L'haire")
+@section('content')
+<div class="row">
+    <div class="col-sm-3">
+      {!! $sidemenu !!}
+    </div>
+    <div class="col-sm-9">
+<h3>Uploader</h3>
+@include('uploader.lead')
+
 <h4>Simple uploader without drag and drop</h4>
 <p>This example has drag and drop disabled. Button is hidden after a while
 since users can only upload a single file. All you need to know about file processing
 available <a href="{{ route('uploader', ['type' => 'functions'])}}">here</a>.</p>
 <br/><br/>
-{!! $uploader !!}
+{!! $uploader->printDiv() !!}
 @include('uploader.results')
 <br/><br/>
 <h4>Implementation</h4>
@@ -26,4 +39,10 @@ $uploader = UploaderHelper::init(
 return view('template', ['uploader' => $uploader]);
 </code>
 </pre>
-<p>Then just insert the variable in the appropriate section in your view: <code>@{!! $uploader !!}</code></p>
+@include('uploader.code')
+  </div>
+</div>
+@endsection
+@section('docreadyjs')
+{!! $uploader->printJsInit() !!}
+@endsection

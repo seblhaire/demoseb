@@ -1,6 +1,25 @@
+@extends('layout')
+
+@section('title', $title)
+@section('description', "Demo site of Laravel package TableBuilder ,developped by Sébastien L'haire")
+@section('content')
+<div class="row">
+    <div class="col-sm-3">
+      {!! $sidemenu !!}
+    </div>
+    <div class="col-sm-9">
+<h3>{{ $title }}</h3>
+@include('tables.lead')
+
 <h4>Dynamic table</h4>
 <br/><br/>
-{!! $oTable->output() !!}
+{!! $oTable->printDiv() !!}
+<div id="tabtest_filters" class="TableInputFilters">
+    <button type="button" class="btn btn-secondary" onclick="function(e){ {!! $oTable->buildAction('multiselect') !!} }"> 
+        <em class="fas fa-search"></em> Test multiselect
+    </button><br/><br/>
+    {!! $datepicker->printTags() !!}
+</div>
 <br/><br/>
 <h4>Implementation</h4>
 <p>In the code, some values are printed with Javascript command <code>console.log(data)</code>. Open developper console with <kbd>F12</kbd>, then click tab "Console"</p>
@@ -19,8 +38,7 @@ $oTable = TableBuilderHelper::initTable(
             'action' => "multiselect", //js action triggered
             'text' => 'Test multselect' // button test
         ]
-    ],
-    'itemsperpage' => 20, //default elements per page
+    ]5    'itemsperpage' => 20, //default elements per page
     'eltsPerPageChngCallback' => 'eltspagechanged', // js function triggered when elements per page changed
     'aftertableload' => 'aftertableload', // js function: callback after table load
 ));
@@ -42,7 +60,7 @@ $oTable->addColumn(TableBuilderHelper::initColumn('data', 'firstname', array(
 )));
 $oTable->addColumn(TableBuilderHelper::initColumn('date', 'birthday', array(
     'title' => 'Birth date',
-    'format' => "yyyy-MM-DD", // date format in moment.js format
+    'format' => "yyyy-MM-ss", // date format in Luxon format
     'sortable' => true
 )));
 $oTable->addColumn(TableBuilderHelper::initColumn('image', 'avatar', array(
@@ -100,7 +118,11 @@ $oTable->addColumn(TableBuilderHelper::initColumn('action', 'actions', array(
 return view('template', ['oTable' => $oTable]);
 </code>
 </pre>
-<p>Insert following in blade template: <code>@{!! $oTable->output() !!}</code></p>
+<p>Insert following in blade template:</p>
+<ul>
+<li>where you need table output: <code>@{!! $oTable->printDiv() !!}</code></li>
+<li>inside Js code in a <code>$(document).ready({ })</code> clause: <code>@{!! $oTable->printJs() !!}</code></li>
+</ul>
 <p>Controller method for data:</p>
 <pre>
 <code>
@@ -129,7 +151,7 @@ public function loadTable(Request $request)
   adds a field to data to set certain data line in red
   $oTable->addMethodToDisplay(config('tablebuilder.table.rowcontextualtrigger'), function ($user) {
       // set a special color for row where user has a big wage
-      if ($user->wage > 10000) {
+      if ($user->wage > 13000) {
           return 'table-danger';
       }
       return '';
@@ -141,24 +163,75 @@ public function loadTable(Request $request)
 }
 </code>
 </pre>
-<script>
-    var multiselect = function(data){
-        console.log(data);
-    }
-    var checkboxclick = function(event){
-        console.log(event.data.elt.prop('checked'));
-        console.log(event.data.content);
-        console.log(event.data.index);
+  </div>
+</div>
+@endsection
+@section('js')
+var multiselect = function(data){
+    console.log('multiselect');
+    console.log(data);
+    console.log('multiselect end');
+}
+var checkboxclick = function(event){
+    console.log('checkboxclick');
+    console.log(event.data.elt.prop('checked'));
+    console.log(event.data.content);
+    console.log(event.data.index);
+    console.log('checkboxclick end');
 
+}
+var edit = function(data){
+  console.log('edit #' + data.id + ' ' + data.lastname + ' ' + data.firstname);
+}
+var del = function(data){
+  console.log('delete #' + data.id);
+}
+var eltspagechanged = function(iNbPages){
+  alert(iNbPages + ' selected')
+}
+var aftertableload = function(tableobject, data){
+  console.log('aftertableload');
+  console.log(tableobject);
+  console.log(data);
+  console.log('aftertableload end');
+}
+var cardcontent = function(data, tableobject, lineindex, trigger){
+    let cardcontent = $('<div/>').addClass(tableobject.options.cardclass).attr('id', tableobject.tableid  + '_line_' + lineindex);
+    let idspan = $('<span/>').addClass("TableBuilderCardId").append('Id: ' + data['id']);
+    let chk = $('<span>').attr('id', tableobject.tableid + '_dataline_' + lineindex + '_chktd').addClass(tableobject.options.cardselector).append(tableobject.buildSelector(lineindex));
+    let header = $('<div/>').addClass("card-header").append(chk).append(tableobject.columnnames['actions'].printData(data, lineindex)).append(idspan); 
+    let body = $('<div/>').addClass('card-body');
+    if (trigger != '') {
+        if (data[trigger] != undefined) {
+            body.addClass(data[trigger]);
+        }
     }
-    var edit = function(data){
-      console.log('edit #' + data.id + ' ' + data.lastname + ' ' + data.firstname);
+    let title = $('<h5/>').addClass('card-title').append(tableobject.columnnames['avatar'].printData(data, lineindex)).
+            append(
+            'Name: ' 
+            + tableobject.columnnames['lastname'].printData(data, lineindex) + ' '
+            + tableobject.columnnames['firstname'].printData(data, lineindex)
+    );
+    body.append(title);
+    body.append($('<div/>').append('Birth date: ' + tableobject.columnnames['birthday'].printData(data, lineindex)));
+    body.append($('<div/>').append('Email: ').append(tableobject.columnnames['email'].printData(data, lineindex)));           
+    body.append($('<div/>').append('Homepage: ').append(tableobject.columnnames['homepage'].printData(data, lineindex)));
+    body.append($('<div/>').append('Wage: ').append(tableobject.columnnames['wage'].printData(data, lineindex)));
+    body.append($('<div/>').append('Has parking: ').append(tableobject.columnnames['hasparking'].printData(data, lineindex)));
+    body.append($('<div/>').append('Home office: ').append(tableobject.columnnames['selected'].printData(data, lineindex)));
+    cardcontent.append(header).append(body);
+    let card = $('<div/>').addClass(tableobject.options.cardcol).append(cardcontent);
+    return card;
+}
+var doParams = function(){
+    pars = {
+        'startdate' : $('#tableCal-hidden-startdate').val(),
+        'enddate' : $('#tableCal-hidden-enddate').val(),
     }
-    var eltspagechanged = function(iNbPages){
-      alert(iNbPages + ' selected')
-    }
-    var aftertableload = function(tableobject, data){
-      console.log(tableobject);
-      console.log(data);
-    }
-</script>
+    return pars;
+}
+@endsection
+@section('docreadyjs')
+{!! $oTable->printJsInit() !!}
+{!! $datepicker->printInitJs() !!}
+@endsection

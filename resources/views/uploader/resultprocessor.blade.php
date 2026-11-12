@@ -1,3 +1,15 @@
+@extends('layout')
+
+@section('title', $title)
+@section('description', "Demo site of Laravel package Uploader, developped by Sébastien L'haire")
+@section('content')
+<div class="row">
+    <div class="col-sm-3">
+      {!! $sidemenu !!}
+    </div>
+    <div class="col-sm-9">
+<h3>Uploader</h3>
+@include('uploader.lead')
 <h4>Upload result processing</h4>
 <p>The uploader class sends results either to a result processor or to an error
 function which displays the error message. The default error function displays
@@ -33,3 +45,6 @@ which contains the error message.</p>
 <p>Next to this very basic class, we also provide class <code>UploadedFileContainerExt</code> in file <code>uploaderResult.js</code> which builds a
   <code>&lt;div&gt;</code> with a thumbnail describing file type (file icon or image thumbnail), file information and two buttons, one to copy file url and the other
   to delete file by calling route defined in uploader parameter <code>delurl</code> and removing file in file result container <code>filelist</code>.</p>
+  </div>
+</div>
+@endsection

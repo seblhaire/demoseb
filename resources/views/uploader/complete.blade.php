@@ -1,10 +1,23 @@
+@extends('layout')
+
+@section('title', $title)
+@section('description', "Demo site of Laravel package Uploader, developped by Sébastien L'haire")
+@section('content')
+<div class="row">
+    <div class="col-sm-3">
+      {!! $sidemenu !!}
+    </div>
+    <div class="col-sm-9">
+<h3>Uploader</h3>
+@include('uploader.lead')
+
 <h4>Complete uploader</h4>
 <p>This uploader uses a result plugin which displays results in a nice list.
 Additional parameters are added to file upload procedure, both on uploader init and with a function ttaht is called before uploading.
 All you need to know about file processing
 available <a href="{{ route('uploader', ['type' => 'functions'])}}">here</a>.
 </p>
-{!! $uploader !!}
+{!! $uploader->printDiv() !!}
 @include('uploader.results')
 <br/><br/>
 <h4>Implementation</h4>
@@ -39,18 +52,24 @@ return view('template', ['uploader' => $uploader]);
    /* extends basic result object*/
    var getparams = function(){
      return {
-       'time' : jQuery('#adddata').text()
+       'time' : $('#adddata').text()
      }
    }
 &lt;/script&gt;
 </code>
 </pre>
-<p>Then just insert the variable in the appropriate section in your view: <code>@{!! $uploader !!}</code></p>
+@include('uploader.code')
 <span id="adddata" style="display:none"><?= date('H:i:s') ?></span>
-<script type="text/javascript">
+  </div>
+</div>
+@endsection
+@section('docreadyjs')
+{!! $uploader->printJsInit() !!}
+@endsection
+@section('js')
 var getparams = function(){
   return {
-    'time' : jQuery('#adddata').text()
+    'time' : $('#adddata').text()
   }
 }
-</script>
+@endsection

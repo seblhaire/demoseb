@@ -1,10 +1,24 @@
+@extends('layout')
+
+@section('title', $title)
+@section('description', "Demo site of Laravel package Uploader, developped by Sébastien L'haire")
+@section('content')
+<div class="row">
+    <div class="col-sm-3">
+      {!! $sidemenu !!}
+    </div>
+    <div class="col-sm-9">
+<h3>Uploader</h3>
+@include('uploader.lead')
 <h4>Hidden uploader</h4>
 <p>These examples show uploader that are hidden on init.</p>
-{!! $uploader !!}
+{!! $uploader->printDiv()!!}
 <p>Above uploader is totally hidden. <button class="btn btn-primary btn-sm" id="toggle1">Toggle display</button></p>
 <br/><br/>
-{!! $uploader2 !!}
+{!! $uploader2->printDiv() !!}
 <p>For second uploader, uploader is hidden but label is visible. <button class="btn btn-primary btn-sm" id="toggle2">Toggle display</button></p>
+<br/><br/>
+@include('uploader.results')
 <br/><br/>
 <h4>Implementation</h4>
 <p>In your controller create an instance of UploaderHelper and pass the variable to the view.</p>
@@ -37,8 +51,15 @@ return view('template', ['v' => $uploader, 'uploader2' => $uploader2]);
 <p>Javascript code to be inserted in blade template to process
   <a href="{{ route('uploader', ['type' => 'functions'])}}">file uploade method</a>
   results:</p>
-<p>Then just insert the variable in the appropriate section in your view: <code>@{!! $uploader !!}</code></p>
-<script type="text/javascript">
-jQuery('#toggle1').on('click', function(){ {!! $uploader->toggleall() !!} });
-jQuery('#toggle2').on('click', function(){ {!! $uploader2->toggleall() !!} });
-</script>
+@include('uploader.code')
+  </div>
+</div>
+@endsection
+@section('js')
+$('#toggle1').on('click', function(){ {!! $uploader->toggleall() !!} });
+$('#toggle2').on('click', function(){ {!! $uploader2->toggleuploader() !!} });
+@endsection
+@section('docreadyjs')
+{!! $uploader->printJsInit() !!}
+{!! $uploader2->printJsInit() !!}
+@endsection

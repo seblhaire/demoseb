@@ -1,3 +1,16 @@
+@extends('layout')
+
+@section('title', $title)
+@section('description', "Demo site of Laravel package Uploader, developped by Sébastien L'haire")
+@section('content')
+<div class="row">
+    <div class="col-sm-3">
+      {!! $sidemenu !!}
+    </div>
+    <div class="col-sm-9">
+<h3>Uploader</h3>
+@include('uploader.lead')
+
 <h4>Display file on uploader init</h4>
 <p>This last example shows an uploader which uploads a single file. When a file has been uploaded, uploader is hidden.
 In this example, we show a file already uploaded into website. This file could be retrieved from database by an Ajax script.
@@ -5,10 +18,10 @@ Then you can delete file  - the uploader is shown again - and upload a new file.
 All you need to know about file processing
 available <a href="{{ route('uploader', ['type' => 'functions'])}}">here</a>.</p>
 <p>First example diplays file on init and hides uploader label.</p>
-{!! $uploader !!}
+{!! $uploader->printDiv() !!}
 <br/><br/>
 <p>Second example diplays file on init and keeps label visible.</p>
-{!! $uploader2 !!}
+{!! $uploader2->printDiv() !!}
 @include('uploader.results')
 <br/><br/>
 <h4>Implementation</h4>
@@ -44,7 +57,7 @@ return view('template', ['uploader' => $uploader]);
 <pre>
 <code>
 &lt;script type="text/javascript"&gt;
-  jQuery(document).ready(function(){
+  $(document).ready(function(){
     // insert an example file in hidden uploader result div
       var proc = {!! $uploader->getresultprocessor() !!}
       // this has been printed by function @{!! $uploader->getresultprocessor() !!}
@@ -54,15 +67,17 @@ return view('template', ['uploader' => $uploader]);
 &lt;/script&gt;
 </code>
 </pre>
-<p>Then just insert the variable in the appropriate section in your view: <code>@{!! $uploader !!}</code></p>
-<script type="text/javascript">
-jQuery(document).ready(function(){
-  // insert an exampla file in hidden uploader result div
+@include('uploader.code')
+  </div>
+</div>
+@endsection
+@section('docreadyjs')
+{!! $uploader->printJsInit() !!}
+{!! $uploader2->printJsInit() !!}
     var proc = {!! $uploader->getresultprocessor() !!}
     proc.baseurl = '{{ asset("img")}}/';
     proc.process({ok: true, files:[{filename: "seb.png", file_id: 83667, ext: "png"}]});
     var proc2 = {!! $uploader2->getresultprocessor() !!}
     proc2.baseurl = '{{ asset("img")}}/';
     proc2.process({ok: true, files:[{filename: "tablebuilder.png", file_id: 5665, ext: "png"}]});
-});
-</script>
+@endsection

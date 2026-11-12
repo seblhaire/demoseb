@@ -8,11 +8,3 @@
       <br/>
       <input type="button" id="emptyResults" class="btn btn-danger" value="Empty results" />
     </div>
-    <script>
-      var processform = function(data){
-        oldres = jQuery('#result').val() + (jQuery('#result').val() != '' ? "\n\n" : "");
-        jQuery('#result').val(oldres + data.formcontent);
-        return data.message;
-      };
-      jQuery('#emptyResults').on('click', function(){ jQuery('#result').val(''); });
-    </script>

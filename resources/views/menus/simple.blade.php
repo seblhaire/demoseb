@@ -1,3 +1,15 @@
+@extends('layout')
+@section('title', $title)
+@section('description', "Demo site of Laravel package MenuUtils, developped by Sébastien L'haire")
+@section('content')
+<div class="row">
+  <div class="col-sm-3">
+      {!! $sidemenu !!}
+    </div>
+    <div class="col-sm-9">
+      <h3>{{ $title }}</h3>
+@include('menus.lead')
+
 <h4>Simple navigation</h4>
 <p>Here we build the classical Bootstrap navigation menu. In your controller, define a variable this way and pass variable to the view parameters:</p>
 {!! $element !!}
@@ -38,3 +50,7 @@ return view('template', ['element' => $element]);
 </code>
 </pre>
 <p>Then just insert the variable in the appropriate section in your view: <code>@{!! $element !!}</code></p>
+<br/>
+</div>
+</div>
+@endsection

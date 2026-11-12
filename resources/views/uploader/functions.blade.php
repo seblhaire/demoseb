@@ -1,3 +1,16 @@
+@extends('layout')
+
+@section('title', $title)
+@section('description', "Demo site of Laravel package Uploader, developped by Sébastien L'haire")
+@section('content')
+<div class="row">
+    <div class="col-sm-3">
+      {!! $sidemenu !!}
+    </div>
+    <div class="col-sm-9">
+<h3>Uploader</h3>
+@include('uploader.lead')
+
 <h4>Upload functions</h4>
 <p>Package contains utilities that help define file upload functions quickly.
 It uses Laravel file storages and form validator.</p>
@@ -198,3 +211,6 @@ public function processFile(Fileupload2Request $request)
 }
 </code>
 </pre>
+  </div>
+</div>
+@endsection

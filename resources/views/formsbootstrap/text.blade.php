@@ -1,4 +1,17 @@
-<h3>Text input</h3>
+@extends('layout')
+
+@section('title', $title)
+@section('description', "Demo site of Laravel package FormsBootstrap, developped by Sébastien L'haire")
+@section('content')
+<div class="row">
+  <div class="col-sm-3">
+      {!! $sidemenu !!}
+  </div>
+    <div class="col-sm-9">
+      <h3>{{ $title }}</h3>
+      @include('formsbootstrap.lead')
+
+<h3>Text and number input</h3>
 <br/>
 {!! Form::bsOpen(['id' => 'form_text', 'action' => route('formsbootstrap_processform'), 'ajaxcallback' => 'processform']) !!}
 {!! Form::bsText(['id' => 'text1', 'labeltext' => 'Text 1']); !!}
@@ -39,3 +52,14 @@
 {!! nl2br(htmlspecialchars(Form::bsNumber(['id' => 'number', 'labeltext' => 'Number', 'required' => true]))) !!}<br/>
 {!! nl2br(htmlspecialchars(Form::bsNumber(['id' => 'number2', 'value' => 5, 'labeltext' => 'Number 2', 'attributes' => ['min' => 0, 'max' => 10], 'helptext' => 'Please enter a number between 0 and 10','required' => true]))) !!}
 </code></p>
+
+</div>
+</div>
+@endsection
+@section('js')
+@include('formsbootstrap.processform')
+@endsection
+@section('docreadyjs')
+@include('formsbootstrap.emptyresults')
+{!! Form::printJs() !!}
+@endsection

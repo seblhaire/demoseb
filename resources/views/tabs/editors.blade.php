@@ -1,3 +1,6 @@
+<?php
+use Seblhaire\Formsbootstrap\FormsBootstrapUtils;
+?>
 <!--
 tab content with editors. tabs can be inserted in a form
 -->

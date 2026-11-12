@@ -10,15 +10,7 @@
 This demosite sources available <a rel="noopener noreferrer" target="_blank" href="https://github.com/seblhaire/demoseb">here</a>.</p>
 <br/><br/>
 <p>Type some characters to select a country. Results will be added to above list.</p>
-{!! $ac !!}
-<script type="text/javascript">
-var output = function(data){ //function called after an element is selected in list
-  jQuery('#result').val(
-    (jQuery('#result').val().length > 0 ? jQuery('#result').val()   + "\n#"  : '#' )
-    + data.{!! $options['id_field'] !!} + ': ' + data.country
-  );
-}
-</script>
+{!! $ac->printDiv() !!}
   <h3>Results</h3>
 <div class="form-group">
   <label>Selected items</label>
@@ -26,6 +18,7 @@ var output = function(data){ //function called after an element is selected in l
 </div>
 <br/><br/><br/>
 <h4>Implementation</h4>
+<pre>
 <code>
 $ac = AutocompleterHelper::init(
   'autocompleter1', //id
@@ -39,17 +32,32 @@ $ac = AutocompleterHelper::init(
 return view('template', ['ac' => $ac]);
 </code>
 </pre>
-<p>Then print your autocompleter by inserting <code>@{!! $ac !!}</code> in your template. Javascript code to be inserted in blade template:</p>
+<p>Insert following in blade template:</p>
+<ul>
+<li>where you need the autocompleter output: <code>@{!! $ac->printDiv() !!}</code></li>
+<li>inside Js code in a <code>$(document).ready({ })</code> clause: <code>@{!! $ac->printJsInit() !!}</code></li>
+</ul>
 <pre>
 <code>
 &lt;script type="text/javascript"&gt;
 var output = function(data){ //function called after an element is selected in list
-  jQuery('#result').val(
-    (jQuery('#result').val().length > 0 ? jQuery('#result').val()   + "\n#"  : '#' )
+  $('#result').val(
+    ($('#result').val().length > 0 ? $('#result').val()   + "\n#"  : '#' )
     + data.id + ': ' + data.country
   );
 }
 &lt;/script&gt;
 </code>
 </pre>
+@endsection
+@section('js')
+var output = function(data){ //function called after an element is selected in list
+  $('#result').val(
+    ($('#result').val().length > 0 ? $('#result').val()   + "\n#"  : '#' )
+    + data.{!! $options['id_field'] !!} + ': ' + data.country
+  );
+}
+@endsection
+@section('docreadyjs')
+{!! $ac->printJsInit() !!}
 @endsection

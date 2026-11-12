@@ -1,6 +1,19 @@
+@extends('layout')
+
+@section('title', $title)
+@section('description', "Demo site of Laravel package TableBuilder ,developped by Sébastien L'haire")
+@section('content')
+<div class="row">
+    <div class="col-sm-3">
+      {!! $sidemenu !!}
+    </div>
+    <div class="col-sm-9">
+<h3>{{ $title }}</h3>
+@include('tables.lead')
+
 <h4>Table inited with static data</h4>
 <br/><br/>
-{!! $oTable->output() !!}
+{!! $oTable->printDiv() !!}
 <br/><br/>
 <h4>Implementation</h4>
 <p>Controller method for view</p>
@@ -20,7 +33,11 @@ $oTable->addColumn(TableBuilderHelper::initColumn('data', 'code', array(
 return view('template', ['oTable' => $oTable]);
 </code>
 </pre>
-<p>Insert following in blade template: <code>@{!! $oTable->output() !!}</code></p>
+<p>Insert following in blade template:</p>
+<ul>
+<li>where you need table output: <code>@{!! $oTable->printDiv() !!}</code></li>
+<li>inside Js code in a <code>$(document).ready({ })</code> clause: <code>@{!! $oTable->printJs() !!}</code></li>
+</ul>
 <p>Controller method for data:</p>
 <pre>
 <code>
@@ -45,3 +62,12 @@ public function loadTable2(Request $request)
 }
 </code>
 </pre>
+
+  </div>
+</div>
+@endsection
+@section('js')
+@endsection
+@section('docreadyjs')
+{!! $oTable->printJsInit() !!}
+@endsection

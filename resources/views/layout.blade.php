@@ -6,23 +6,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
     <meta name="ROBOTS" content="INDEX, FOLLOW" />
-    <meta name="Content-Language" content="{{ str_replace('_', '-', app()->getLocale()) }}"/>
+    <meta name="Content-Language" content="{{ str_replace('_', '-', app()->getLocale()) }}" />
     <meta name="Publisher" content="Sébastien L&#039;haire"/>
     <meta name="Reply-To" content="sebastien@lhaire.org"/>
     <meta name="description" content="@yield('description')"/>
-    <script src="{{ mix('js/app.js')}}"></script>
-    <!--[if IE]><link rel="shortcut icon" type="image/x-icon" href="favicon.ico" /><![endif]-->
+    @vite(['resources/js/app.js', 'resources/sass/app.scss'])
 
     <title>Sébastien L'haire - Laravel packages demo site - @yield('title')</title>
 
-    <!-- Bootstrap core CSS -->
-    <link href="{{ mix('css/app.css')}}" rel="stylesheet"/>
   </head>
   <body>
     <!-- Fixed navbar -->
     <header id="header" class="navbar navbar-expand-md navbar-light fixed-top">
     <nav class="container flex-wrap flex-md-nowrap">
-        <a class="navbar-brand" href="{{ \Config::get('app.url')}}">Sébastien L'haire</a>
+        <a class="navbar-brand" href="{{ route('home') }}">Sébastien L'haire</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-icon"></span>
         </button>
@@ -57,5 +54,47 @@
         </svg>
       </a>
     </footer>
+    <script type="text/javascript">
+    @env('development') 
+    setTimeout(function(){ 
+    try{
+    @endenv
+      
+      @yield('js')
+
+      $( document ).ready(function(){
+          @yield('docreadyjs')
+
+          if ($( window ).width() > 767){
+              $( window ).scroll(function() {
+                  if ($(this).scrollTop() > 45) {
+                    $('#back-to-top').fadeIn();
+                  } else {
+                    $('#back-to-top').fadeOut();
+                  }
+              });
+          }else{
+              $(window).scroll(function () {
+                  if ($(this).scrollTop() > 45) {
+                      $('#back-to-top').fadeIn();
+                  } else {
+                      $('#back-to-top').fadeOut();
+                  }
+              });
+          }
+             // scroll body to 0px on click
+          $('#back-to-top').click(function () {
+              $('#back-to-top').tooltip('hide');
+              $('body,html').animate({
+                  scrollTop: 0
+              }, 800);
+              return false;
+          });
+      });
+    @env('development') 
+    } catch(e){console.log(e);}
+    }, 4000);
+    @endenv
+    </script>
   </body>
 </html>

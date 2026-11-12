@@ -1,0 +1,1 @@
+$('#emptyResults').on('click', function(){ $('#result').val(''); });

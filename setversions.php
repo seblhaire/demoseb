@@ -26,7 +26,7 @@ $packages = [
   'fontawesome' => '@fortawesome\\/fontawesome\\-free',
   "bootstrap" => 'bootstrap',
   "jquery" => 'jquery',
-  'daterangepicker' => 'daterangepicker'
+  //'daterangepicker' => 'daterangepicker'
 
 ];
 $regexpattern = '/%s\\":\\s+{\\s+\\"version\\": \\"([\d\.]+)\\"/m';

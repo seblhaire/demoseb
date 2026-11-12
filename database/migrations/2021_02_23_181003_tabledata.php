@@ -21,7 +21,7 @@ class Tabledata extends Migration
         $table->string('avatar');
         $table->string('email');
         $table->string('homepage');
-        $table->unsignedDecimal('wage', 8, 2);
+        $table->decimal('wage', 8, 2);
         $table->boolean('hasparking');
         $table->timestamps();
 

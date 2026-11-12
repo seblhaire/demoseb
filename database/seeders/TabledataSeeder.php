@@ -15,7 +15,7 @@ class TabledataSeeder extends Seeder
     public function run()
     {
         Tablecontent::factory()
-          ->count(67)
+          ->count(109)
           ->create();
     }
 }

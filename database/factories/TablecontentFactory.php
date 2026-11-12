@@ -21,12 +21,14 @@ class TablecontentFactory extends Factory
      */
     public function definition()
     {
+        $lastname = $this->faker->lastName();
+        $firstname = $this->faker->firstName();
         return [
-          'lastname' => $this->faker->lastName(),
-          'firstname' => $this->faker->firstName(),
+          'lastname' => $lastname,
+          'firstname' => $firstname,
           'birthday' => $this->faker->dateTimeBetween('-60years', '-21years'),
-          'avatar' => $this->faker->imageurl(60, 60, 'animals', true),
-          'email' => $this->faker->unique()->safeEmail,
+          'avatar' => 'https://placehold.co/30x30/000000/' . dechex(rand(1000000, 16777215)) . '?text=' . $firstname[0] . $lastname[0],
+          'email' => $firstname . '.' . $lastname . '@example.com',
           'homepage' => $this->faker->url(),
           'wage' => $this->faker->randomFloat(2, 2000, 15000),
           'hasparking' => $this->faker->numberBetween(0, 1)

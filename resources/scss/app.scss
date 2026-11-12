@@ -1,0 +1,21 @@
+@use '~fontawesome/scss/variables' with (
+  // customizing $font-path - make sure it points to where your webfonts are stored in your project
+  $font-path: '/build/fonts'
+);
+@use "~fontawesome/scss/fontawesome.scss";
+
+@use "~fontawesome/scss/regular.scss";
+@use "~fontawesome/scss/solid.scss";
+@use "~fontawesome/scss/brands.scss";
+@use "~fontawesome/scss/v4-shims.scss";
+@use "@vendor/seblhaire/daterangepickerhelper/resources/css/daterangepicker.scss";
+@use "@vendor/seblhaire/tablebuilder/resources/css/tablebuilder.scss";
+@use "@vendor/seblhaire/uploader/resources/css/upload.css";
+@use "@vendor/seblhaire/tagsinput/resources/css/tagsinput.css";
+@use "@vendor/seblhaire/autocompleter/resources/css/autocompleter.css";
+@use "@vendor/seblhaire/formsbootstrap/resources/css/formsbootstrap.css";
+@use "@vendor/seblhaire/formsbootstrap/resources/css/richtext.scss";
+@use "@resources/scss/boska.css";
+
+@import '~bootstrap/scss/bootstrap';
+@import "@resources/scss/custom.scss";

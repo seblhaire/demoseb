@@ -1,0 +1,129 @@
+$enable-cssgrid: true;
+$fa-font-path: "~fontawesome/webfonts/";
+
+// Body
+$body-bg: #f8fafc;
+
+// Typography;
+$font-size-base: 0.9rem;
+$line-height-base: 1.6;
+$sebborder: #e9ebee;
+
+#header{
+  font-size:18px;
+  background: linear-gradient(to bottom right, $blue-600, $blue-100);
+}
+body{
+  background: linear-gradient(to bottom right, $gray-300, $white);
+  
+}
+.display-5{
+   font-family:"Boska-Black", sans-serif; 
+}
+
+
+h1, h2, h3, h4, h5, h6{
+   font-family:"Boska-Bold", sans-serif; 
+}
+.navbar-brand{
+  font-size:21px;
+}
+#mainblock{
+    padding: 20px;
+    background-color: $gray-300;
+}
+#projects{
+    margin-top:40px;
+}
+.sidemenu li a{
+  font-size:18px;
+  color: black;
+  font-weight: lighter;
+}
+.sidemenu li a.active{
+  font-weight: bolder;
+}
+.back-to-top {
+    cursor: pointer;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display:none;
+}
+.projectdescr{
+    padding: 20px;
+}
+#projects > div {
+  margin-top:20px;
+  border-top: 1px $sebborder solid;
+  padding-top:20px;
+}
+.descrimg{
+    display: flex;
+  justify-content: center;
+  align-items: center; 
+}
+.descrimg img{
+    max-width:100%;
+    max-height:200px;
+}
+#projects > div:nth-child(4n) {
+    background: linear-gradient(to bottom right, $gray-400, $gray-100);
+}
+#projects > div:nth-child(4n+1) {
+    background: linear-gradient(to bottom right, $blue-300, $blue-100);
+}
+#projects > div:nth-child(4n+2) {
+    background: linear-gradient(to bottom right, $teal-300, $teal-100);
+}
+#projects > div:nth-child(4n+3) {
+    background: linear-gradient(to bottom right, $red-200, $white);
+}
+address{
+    margin-top:8px;
+    border-top: 1px $sebborder solid;
+    padding-top:10px;
+    text-align: center;
+}
+.container {
+  width:90%;
+  max-width: 1500px;
+}
+
+@include media-breakpoint-up(xs) {
+//@media (max-width: $screen-xs-max) {
+    body {
+        min-height: 100%;
+        padding-top: 45px;
+    }
+    .projectdescr div{
+        padding-top:22px;
+    }
+}
+
+@include media-breakpoint-up(sm) {
+//@media (min-width: $screen-sm-min)
+    body {
+        min-height: 100%;
+        padding-top: 80px;
+    }
+    .projectdescr div{
+        padding-top:22px;
+    }
+}
+.boldcarditem{
+    font-weight: bolder;
+}
+
+.TableBuilderCard button{
+    float:right;
+}
+.TableBuilderCardId {
+    font-weight: bolder;
+}
+.card-title .avatar {
+    float:right;
+}
+.highlight-table {
+    background-color: var(--bs-danger-bg-subtle)
+}

@@ -6,25 +6,35 @@
         "framework",
         "laravel"
     ],
+    "repositories": [
+        {
+              "type": "path",
+              "url": "../autocompleter"
+        },
+        {
+              "type": "path",
+              "url": "../tagsinput"
+        }
+    ],
     "license": "MIT",
     "require": {
         "php": "^8.4",
         "danielstjules/stringy": "^3.1",
         "guzzlehttp/guzzle": "^7.0.1",
         "laravel/framework": "^13.0",
-        "seblhaire/autocompleter": "^1.6.0",
+        "nesbot/carbon": "^3.0",
+        "seblhaire/autocompleter": "@dev",
         "seblhaire/bootstrappaginator": "^1.4.0",
         "seblhaire/daterangepickerhelper": "^2.6.0",
         "seblhaire/formsbootstrap": "^3.2.0",
         "seblhaire/menuandtabutils": "^2.4.0",
         "seblhaire/tablebuilder": "^2.4.1",
-        "seblhaire/tagsinput": "^3.4.0",
-        "seblhaire/uploader": "^4.4.0",
-        "nesbot/carbon": "^3.0"
+        "seblhaire/tagsinput": "dev-main",
+        "seblhaire/uploader": "^4.4.0"
     },
     "require-dev": {
         "fakerphp/faker": "^1.9.1",
-        "laravel/sail": "^1.0.1",
+        "laravel/sail": "^1.58",
         "laravel/tinker": "^3.0",
         "mockery/mockery": "^1.4.2",
         "nunomaduro/collision": "^8.1",
@@ -53,7 +63,7 @@
             "Tests\\": "tests/"
         }
     },
-    "minimum-stability": "stable",
+    "minimum-stability": "dev",
     "prefer-stable": true,
     "scripts": {
         "post-autoload-dump": [

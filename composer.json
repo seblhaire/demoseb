@@ -8,12 +8,36 @@
     ],
     "repositories": [
         {
-              "type": "path",
-              "url": "../autocompleter"
+            "type": "git",
+            "url": "https://github.com/seblhaire/bootstrappaginator.git"
         },
         {
-              "type": "path",
-              "url": "../tagsinput"
+            "type": "git",
+            "url": "https://github.com/seblhaire/autocompleter.git"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/seblhaire/tagsinput.git"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/seblhaire/daterangepickerhelper.git"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/seblhaire/formsbootstrap.git"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/seblhaire/menuandtabutils.git"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/seblhaire/uploader.git"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/seblhaire/tablebuilder.git"
         }
     ],
     "license": "MIT",
@@ -23,16 +47,17 @@
         "guzzlehttp/guzzle": "^7.0.1",
         "laravel/framework": "^13.0",
         "nesbot/carbon": "^3.0",
-        "seblhaire/autocompleter": "@dev",
-        "seblhaire/bootstrappaginator": "^1.4.0",
-        "seblhaire/daterangepickerhelper": "^2.6.0",
-        "seblhaire/formsbootstrap": "^3.2.0",
-        "seblhaire/menuandtabutils": "^2.4.0",
-        "seblhaire/tablebuilder": "^2.4.1",
-        "seblhaire/tagsinput": "dev-main",
-        "seblhaire/uploader": "^4.4.0"
+        "seblhaire/autocompleter": "dev-dev",
+        "seblhaire/bootstrappaginator": "dev-dev",
+        "seblhaire/daterangepickerhelper": "dev-dev",
+        "seblhaire/formsbootstrap": "dev-dev",
+        "seblhaire/menuandtabutils": "dev-dev",
+        "seblhaire/tablebuilder": "dev-dev",
+        "seblhaire/tagsinput": "dev-dev",
+        "seblhaire/uploader": "dev-dev"
     },
     "require-dev": {
+        "fakerphp/faker": "^1.9.1",
         "fakerphp/faker": "^1.9.1",
         "laravel/sail": "^1.58",
         "laravel/tinker": "^3.0",

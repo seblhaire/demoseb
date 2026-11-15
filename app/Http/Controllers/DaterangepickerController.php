@@ -5,8 +5,8 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 
 use Carbon\Carbon;
-use Seblhaire\DateRangePickerHelper\DateRangePickerHelper;
-use Seblhaire\MenuAndTabUtils\MenuUtils;
+use Seblhaire\DateRangePickerHelper\Facades\DateRangePickerHelper;
+use Seblhaire\MenuAndTabUtils\Facades\MenuUtils;
 
 class DaterangepickerController extends Controller
 {

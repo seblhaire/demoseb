@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "5c5e038cf779b0459cc9abc6c9ce38a2",
+    "content-hash": "23e8d535cc764e7f83789ac87db8fd73",
     "packages": [
         {
             "name": "brick/math",
@@ -918,16 +918,16 @@
         },
         {
             "name": "guzzlehttp/psr7",
-            "version": "2.13.2",
+            "version": "2.13.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/psr7.git",
-                "reference": "adee536f95101929f262b8c59e8a61472f347d58"
+                "reference": "6d3cd8285a97eaa352956a4ada92fa03ecce1c4e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/psr7/zipball/adee536f95101929f262b8c59e8a61472f347d58",
-                "reference": "adee536f95101929f262b8c59e8a61472f347d58",
+                "url": "https://api.github.com/repos/guzzle/psr7/zipball/6d3cd8285a97eaa352956a4ada92fa03ecce1c4e",
+                "reference": "6d3cd8285a97eaa352956a4ada92fa03ecce1c4e",
                 "shasum": ""
             },
             "require": {
@@ -1017,7 +1017,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/psr7/issues",
-                "source": "https://github.com/guzzle/psr7/tree/2.13.2"
+                "source": "https://github.com/guzzle/psr7/tree/2.13.3"
             },
             "funding": [
                 {
@@ -1033,7 +1033,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-10-17T23:49:46+00:00"
+            "time": "2026-11-12T15:57:42+00:00"
         },
         {
             "name": "guzzlehttp/uri-template",
@@ -3175,11 +3175,11 @@
         },
         {
             "name": "seblhaire/autocompleter",
-            "version": "dev-main",
-            "dist": {
-                "type": "path",
-                "url": "../autocompleter",
-                "reference": "ccfeb1f44186927a08352557f1d5d40dca83b192"
+            "version": "dev-dev",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/seblhaire/autocompleter.git",
+                "reference": "f540cc142c391545cef3e8c6a4a3e911051470fa"
             },
             "require": {
                 "danielstjules/stringy": "^3.1",
@@ -3213,37 +3213,29 @@
             ],
             "description": "A Laravel library with Javascript JQuery script to add input with auto-completer",
             "homepage": "https://github.com/seblhaire/autocompleter",
-            "transport-options": {
-                "relative": true
-            }
+            "time": "2026-11-12T17:36:47+00:00"
         },
         {
             "name": "seblhaire/bootstrappaginator",
-            "version": "1.4.0",
+            "version": "dev-dev",
             "source": {
                 "type": "git",
                 "url": "https://github.com/seblhaire/bootstrappaginator.git",
-                "reference": "850f9a68533f4277132b206be04470501a47a557"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/seblhaire/bootstrappaginator/zipball/850f9a68533f4277132b206be04470501a47a557",
-                "reference": "850f9a68533f4277132b206be04470501a47a557",
-                "shasum": ""
+                "reference": "4248ab1bd036f6daea80f0f8f5a10915223467b8"
             },
             "require": {
-                "illuminate/http": "^11.0|^12.0|^13.0",
+                "illuminate/http": "^13.0",
                 "php": ">=8.4"
             },
             "type": "library",
             "extra": {
                 "laravel": {
-                    "aliases": {
-                        "BootstrapPaginator": "Seblhaire\\BootstrapPaginator\\BootstrapPaginator"
-                    },
                     "providers": [
-                        "Seblhaire\\BootstrapPaginator\\BootstrapPaginatorServiceProvider"
-                    ]
+                        "Seblhaire\\BootstrapPaginator\\Providers\\BootstrapPaginatorServiceProvider"
+                    ],
+                    "aliases": {
+                        "BootstrapPaginator": "Seblhaire\\BootstrapPaginator\\Facades\\BootstrapPaginator"
+                    }
                 }
             },
             "autoload": {
@@ -3251,7 +3243,6 @@
                     "Seblhaire\\BootstrapPaginator\\": "src/"
                 }
             },
-            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -3264,40 +3255,31 @@
             ],
             "description": "A Laravel library to generate paginations",
             "homepage": "https://github.com/seblhaire/bootstrappaginator",
-            "support": {
-                "issues": "https://github.com/seblhaire/bootstrappaginator/issues",
-                "source": "https://github.com/seblhaire/bootstrappaginator/tree/1.4.0"
-            },
-            "time": "2026-03-31T20:22:02+00:00"
+            "time": "2026-11-14T16:30:42+00:00"
         },
         {
             "name": "seblhaire/daterangepickerhelper",
-            "version": "2.6.0",
+            "version": "dev-dev",
             "source": {
                 "type": "git",
                 "url": "https://github.com/seblhaire/daterangepickerhelper.git",
-                "reference": "db3d68cb30b46d60c078136d5aa92013bf77d5df"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/seblhaire/daterangepickerhelper/zipball/db3d68cb30b46d60c078136d5aa92013bf77d5df",
-                "reference": "db3d68cb30b46d60c078136d5aa92013bf77d5df",
-                "shasum": ""
+                "reference": "9f6adbff6b5c600e23c5c2a6673c1b255fee5eb4"
             },
             "require": {
-                "illuminate/http": "^11.0|^12.0|^13.0",
+                "danielstjules/stringy": "~3.1.0",
+                "illuminate/http": "^13.0",
                 "nesbot/carbon": "^3.0",
                 "php": ">=8.4"
             },
             "type": "library",
             "extra": {
                 "laravel": {
-                    "aliases": {
-                        "DateRangePickerHelper": "Seblhaire\\DateRangePickerHelper\\DateRangePickerHelper"
-                    },
                     "providers": [
-                        "Seblhaire\\DateRangePickerHelper\\DateRangePickerHelperServiceProvider"
-                    ]
+                        "Seblhaire\\DateRangePickerHelper\\Providers\\DateRangePickerHelperServiceProvider"
+                    ],
+                    "aliases": {
+                        "DateRangePickerHelper": "Seblhaire\\DateRangePickerHelper\\Facades\\DateRangePickerHelper"
+                    }
                 }
             },
             "autoload": {
@@ -3305,7 +3287,6 @@
                     "Seblhaire\\DateRangePickerHelper\\": "src/"
                 }
             },
-            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -3318,40 +3299,30 @@
             ],
             "description": "Laravel library to provide an helper to initialize a single or double DateRangePicker calendar",
             "homepage": "https://github.com/seblhaire/daterangepickerhelper",
-            "support": {
-                "issues": "https://github.com/seblhaire/daterangepickerhelper/issues",
-                "source": "https://github.com/seblhaire/daterangepickerhelper/tree/2.6.0"
-            },
-            "time": "2026-03-31T20:28:00+00:00"
+            "time": "2026-11-14T16:46:22+00:00"
         },
         {
             "name": "seblhaire/formsbootstrap",
-            "version": "3.2.0",
+            "version": "dev-dev",
             "source": {
                 "type": "git",
                 "url": "https://github.com/seblhaire/formsbootstrap.git",
-                "reference": "25bbc0ab3f84f6d68a63c13fe65423730090561c"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/seblhaire/formsbootstrap/zipball/25bbc0ab3f84f6d68a63c13fe65423730090561c",
-                "reference": "25bbc0ab3f84f6d68a63c13fe65423730090561c",
-                "shasum": ""
+                "reference": "65aa7d4961d18c962a3762806d487c7a7be67251"
             },
             "require": {
                 "danielstjules/stringy": "~3.1.0",
-                "illuminate/http": "^11.0|^12.0|^13.0",
+                "illuminate/http": "^13.0",
                 "php": ">=8.4"
             },
             "type": "library",
             "extra": {
                 "laravel": {
-                    "aliases": {
-                        "Form": "Seblhaire\\Formsbootstrap\\FormFacade"
-                    },
                     "providers": [
-                        "Seblhaire\\Formsbootstrap\\FormsBootstrapServiceProvider"
-                    ]
+                        "Seblhaire\\Formsbootstrap\\Providers\\FormsBootstrapServiceProvider"
+                    ],
+                    "aliases": {
+                        "Form": "Seblhaire\\Formsbootstrap\\Facades\\FormFacade"
+                    }
                 }
             },
             "autoload": {
@@ -3359,7 +3330,6 @@
                     "Seblhaire\\Formsbootstrap\\": "src/"
                 }
             },
-            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -3370,41 +3340,31 @@
                 }
             ],
             "description": "A Laravel library to generate forms based on Laravel Collective Forms & HTML, Boostrap 5 CSS Framework, RichText editor, and Icons provided by FontAwesome. Includes form management and validation.",
-            "support": {
-                "issues": "https://github.com/seblhaire/formsbootstrap/issues",
-                "source": "https://github.com/seblhaire/formsbootstrap/tree/3.2.0"
-            },
-            "time": "2026-03-31T20:30:56+00:00"
+            "time": "2026-11-14T17:17:52+00:00"
         },
         {
             "name": "seblhaire/menuandtabutils",
-            "version": "2.4.0",
+            "version": "dev-dev",
             "source": {
                 "type": "git",
                 "url": "https://github.com/seblhaire/menuandtabutils.git",
-                "reference": "ced77943291736eeec13a66496ffaac8c8dbd034"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/seblhaire/menuandtabutils/zipball/ced77943291736eeec13a66496ffaac8c8dbd034",
-                "reference": "ced77943291736eeec13a66496ffaac8c8dbd034",
-                "shasum": ""
+                "reference": "473d7ff3b0214819e8272ec29d74517f4540655d"
             },
             "require": {
-                "illuminate/http": "^11.0|^12.0|^13.0",
+                "illuminate/http": "^13.0",
                 "php": ">=8.4"
             },
             "type": "library",
             "extra": {
                 "laravel": {
-                    "aliases": {
-                        "TabUtils": "Seblhaire\\MenuAndTabUtils\\TabUtils",
-                        "MenuUtils": "Seblhaire\\MenuAndTabUtils\\MenuUtils",
-                        "BreadcrumbUtils": "Seblhaire\\MenuAndTabUtils\\BreadcrumbUtils"
-                    },
                     "providers": [
-                        "Seblhaire\\MenuAndTabUtils\\MenuServiceProvider"
-                    ]
+                        "Seblhaire\\MenuAndTabUtils\\Providers\\MenuServiceProvider"
+                    ],
+                    "aliases": {
+                        "MenuUtils": "Seblhaire\\MenuAndTabUtils\\Facades\\MenuUtils",
+                        "TabUtils": "Seblhaire\\MenuAndTabUtils\\Facades\\TabUtils",
+                        "BreadcrumbUtils": "Seblhaire\\MenuAndTabUtils\\Facades\\BreadcrumbUtils"
+                    }
                 }
             },
             "autoload": {
@@ -3412,7 +3372,6 @@
                     "Seblhaire\\MenuAndTabUtils\\": "src/"
                 }
             },
-            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -3423,39 +3382,29 @@
                 }
             ],
             "description": "A Laravel library to to build menus and tabs navigation utilities, based on Boostrap 5 CSS Framework.",
-            "support": {
-                "issues": "https://github.com/seblhaire/menuandtabutils/issues",
-                "source": "https://github.com/seblhaire/menuandtabutils/tree/2.4.0"
-            },
-            "time": "2026-05-31T09:08:49+00:00"
+            "time": "2026-11-15T17:56:05+00:00"
         },
         {
             "name": "seblhaire/tablebuilder",
-            "version": "2.4.1",
+            "version": "dev-dev",
             "source": {
                 "type": "git",
                 "url": "https://github.com/seblhaire/tablebuilder.git",
-                "reference": "e83dce06215d3837211ae8668c8d9846951c966e"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/seblhaire/tablebuilder/zipball/e83dce06215d3837211ae8668c8d9846951c966e",
-                "reference": "e83dce06215d3837211ae8668c8d9846951c966e",
-                "shasum": ""
+                "reference": "2971ecc83753ec258b566c1cb8e2b83af63e0ef2"
             },
             "require": {
-                "illuminate/http": "^11.0|^12.0|^13.0",
+                "illuminate/http": "^13.0",
                 "php": ">=8.4"
             },
             "type": "library",
             "extra": {
                 "laravel": {
-                    "aliases": {
-                        "TableBuilderHelper": "Seblhaire\\TableBuilder\\TableBuilderHelper"
-                    },
                     "providers": [
-                        "Seblhaire\\TableBuilder\\TableBuilderHelperServiceProvider"
-                    ]
+                        "Seblhaire\\TableBuilder\\Providers\\TableBuilderHelperServiceProvider"
+                    ],
+                    "aliases": {
+                        "TableBuilderHelper": "Seblhaire\\TableBuilder\\Facades\\TableBuilderHelper"
+                    }
                 }
             },
             "autoload": {
@@ -3463,7 +3412,6 @@
                     "Seblhaire\\TableBuilder\\": "src/"
                 }
             },
-            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -3476,24 +3424,20 @@
             ],
             "description": "A Laravel library to build tables easily, which interacts with a lightweight js builder and builds data from Eloquent Object-Relational Mapping with database tables, or can be used with static data.",
             "homepage": "https://github.com/seblhaire/tablebuilder",
-            "support": {
-                "issues": "https://github.com/seblhaire/tablebuilder/issues",
-                "source": "https://github.com/seblhaire/tablebuilder/tree/2.4.1"
-            },
-            "time": "2026-03-31T20:46:17+00:00"
+            "time": "2026-11-15T19:04:57+00:00"
         },
         {
             "name": "seblhaire/tagsinput",
-            "version": "dev-main",
-            "dist": {
-                "type": "path",
-                "url": "../tagsinput",
-                "reference": "bdb686360b3642b3479f75d4f1b409ed15f6e18e"
+            "version": "dev-dev",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/seblhaire/tagsinput.git",
+                "reference": "9cc3fd6e547e9c626ccd443c566102c0cc236e72"
             },
             "require": {
                 "illuminate/http": "^13.0",
                 "php": ">=8.4",
-                "seblhaire/autocompleter": "@dev"
+                "seblhaire/autocompleter": "dev-dev"
             },
             "type": "library",
             "extra": {
@@ -3522,38 +3466,30 @@
             ],
             "description": "A Laravel library with jQuery add-on to add tags (Boostrap badges) selected by an auto-completer.",
             "homepage": "https://github.com/seblhaire/tagsinput",
-            "transport-options": {
-                "relative": true
-            }
+            "time": "2026-11-14T16:23:43+00:00"
         },
         {
             "name": "seblhaire/uploader",
-            "version": "4.4.0",
+            "version": "dev-dev",
             "source": {
                 "type": "git",
                 "url": "https://github.com/seblhaire/uploader.git",
-                "reference": "eee6e8062af695142d2e609dd095eceae9998bcb"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/seblhaire/uploader/zipball/eee6e8062af695142d2e609dd095eceae9998bcb",
-                "reference": "eee6e8062af695142d2e609dd095eceae9998bcb",
-                "shasum": ""
+                "reference": "2dea58036353f0d15c14d12a6e51490d22b7a718"
             },
             "require": {
                 "danielstjules/stringy": "^3.1",
-                "illuminate/http": "^11.0|^12.0|^13.0",
+                "illuminate/http": "^13.0",
                 "php": ">=8.4"
             },
             "type": "library",
             "extra": {
                 "laravel": {
-                    "aliases": {
-                        "UploaderHelper": "Seblhaire\\Uploader\\UploaderHelper"
-                    },
                     "providers": [
-                        "Seblhaire\\Uploader\\UploaderServiceProvider"
-                    ]
+                        "Seblhaire\\Uploader\\Providers\\UploaderServiceProvider"
+                    ],
+                    "aliases": {
+                        "UploaderHelper": "Seblhaire\\Uploader\\Facades\\UploaderHelper"
+                    }
                 }
             },
             "autoload": {
@@ -3561,7 +3497,6 @@
                     "Seblhaire\\Uploader\\": "src/"
                 }
             },
-            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -3574,11 +3509,7 @@
             ],
             "description": "A Laravel library to provide file upload utilities. A Javascript library builds a complete file upload widget with upload button, drag-and-drop zone, progress bar and result builder. A controller is available to manage uploaded files.",
             "homepage": "https://github.com/seblhaire/uploader",
-            "support": {
-                "issues": "https://github.com/seblhaire/uploader/issues",
-                "source": "https://github.com/seblhaire/uploader/tree/4.4.0"
-            },
-            "time": "2026-03-31T20:52:59+00:00"
+            "time": "2026-11-15T16:37:37+00:00"
         },
         {
             "name": "symfony/clock",
@@ -9118,7 +9049,13 @@
     "minimum-stability": "dev",
     "stability-flags": {
         "seblhaire/autocompleter": 20,
-        "seblhaire/tagsinput": 20
+        "seblhaire/bootstrappaginator": 20,
+        "seblhaire/daterangepickerhelper": 20,
+        "seblhaire/formsbootstrap": 20,
+        "seblhaire/menuandtabutils": 20,
+        "seblhaire/tablebuilder": 20,
+        "seblhaire/tagsinput": 20,
+        "seblhaire/uploader": 20
     },
     "prefer-stable": true,
     "prefer-lowest": false,

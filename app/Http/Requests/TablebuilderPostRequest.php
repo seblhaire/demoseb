@@ -5,7 +5,7 @@ namespace App\Http\Requests;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
-use Seblhaire\TableBuilder\TableDataBuilderRequest;
+use Seblhaire\TableBuilder\Requests\TableDataBuilderRequest;
 
 class TablebuilderPostRequest extends TableDataBuilderRequest
 {

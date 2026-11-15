@@ -5,8 +5,8 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Tablecontent;
 use Seblhaire\Tagsinput\Facades\TagsinputHelper;
-use \Seblhaire\Autocompleter\Utils;
-use Seblhaire\MenuAndTabUtils\MenuUtils;
+use \Seblhaire\Autocompleter\Classes\Utils;
+use Seblhaire\MenuAndTabUtils\Facades\MenuUtils;
 use Seblhaire\Autocompleter\Requests\AutocompleterRequest;
 
 class TagsinputController extends Controller

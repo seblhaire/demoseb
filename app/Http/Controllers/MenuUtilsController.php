@@ -3,9 +3,9 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Seblhaire\MenuAndTabUtils\MenuUtils;
-use Seblhaire\MenuAndTabUtils\BreadcrumbUtils;
-use Seblhaire\MenuAndTabUtils\TabUtils;
+use Seblhaire\MenuAndTabUtils\Facades\MenuUtils;
+use Seblhaire\MenuAndTabUtils\Facades\BreadcrumbUtils;
+use Seblhaire\MenuAndTabUtils\Facades\TabUtils;
 
 class MenuUtilsController extends Controller
 {

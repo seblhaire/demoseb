@@ -6,7 +6,7 @@ use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Foundation\Bus\DispatchesJobs;
 use Illuminate\Foundation\Validation\ValidatesRequests;
 use Illuminate\Routing\Controller as BaseController;
-use Seblhaire\MenuAndTabUtils\MenuUtils;
+use Seblhaire\MenuAndTabUtils\Facades\MenuUtils;
 
 class Controller extends BaseController
 {

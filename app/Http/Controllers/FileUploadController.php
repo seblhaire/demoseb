@@ -3,9 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\Fileupload2Request;
-use Seblhaire\Uploader\FileuploadRequest;
+use Seblhaire\Uploader\Requests\FileuploadRequest;
 use Illuminate\Support\Facades\Storage;
-use Seblhaire\Uploader\UploaderTrait;
+use Seblhaire\Uploader\Traits\UploaderTrait;
 use Illuminate\Http\Request;
 
 class FileUploadController extends Controller

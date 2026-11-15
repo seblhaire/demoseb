@@ -4,8 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 
-use Seblhaire\BootstrapPaginator\BootstrapPaginator;
-use Seblhaire\MenuAndTabUtils\MenuUtils;
+use Seblhaire\BootstrapPaginator\Facades\BootstrapPaginator;
+use Seblhaire\MenuAndTabUtils\Facades\MenuUtils;
 
 //use Barryvdh\Debugbar\Facade as Debugbar;
 

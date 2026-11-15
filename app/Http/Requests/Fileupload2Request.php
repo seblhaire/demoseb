@@ -2,7 +2,7 @@
 
 namespace App\Http\Requests;
 
-use Seblhaire\Uploader\FileuploadRequest;
+use Seblhaire\Uploader\Requests\FileuploadRequest;
 
 class Fileupload2Request extends FileuploadRequest
 {

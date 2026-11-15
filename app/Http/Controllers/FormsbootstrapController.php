@@ -5,11 +5,11 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Carbon\Carbon;
-use Seblhaire\DateRangePickerHelper\DateRangePickerHelper;
-use Seblhaire\Tagsinput\TagsinputHelper;
-use Seblhaire\Uploader\UploaderHelper;
-use Seblhaire\MenuAndTabUtils\MenuUtils;
-use Seblhaire\Formsbootstrap\FormFacade as Form;
+use Seblhaire\DateRangePickerHelper\Facades\DateRangePickerHelper;
+use Seblhaire\Tagsinput\Facades\TagsinputHelper;
+use Seblhaire\Uploader\Facades\UploaderHelper;
+use Seblhaire\MenuAndTabUtils\Facades\MenuUtils;
+use Seblhaire\Formsbootstrap\Facades\FormFacade as Form;
 
 class FormsbootstrapController extends Controller
 {

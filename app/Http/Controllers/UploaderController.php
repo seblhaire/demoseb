@@ -3,9 +3,9 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Seblhaire\Uploader\UploaderHelper;
+use Seblhaire\Uploader\Facades\UploaderHelper;
 use Illuminate\Support\Facades\Storage;
-use Seblhaire\MenuAndTabUtils\MenuUtils;
+use Seblhaire\MenuAndTabUtils\Facades\MenuUtils;
 
 class UploaderController extends Controller
 {

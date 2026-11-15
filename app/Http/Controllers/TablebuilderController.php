@@ -2,15 +2,15 @@
 
 namespace App\Http\Controllers;
 
-use Seblhaire\TableBuilder\TableBuilderHelper;
-use Seblhaire\TableBuilder\TableDataBuilderRequest;
-use Seblhaire\MenuAndTabUtils\MenuUtils;
+use Seblhaire\TableBuilder\Facades\TableBuilderHelper;
+use Seblhaire\TableBuilder\Requests\TableDataBuilderRequest;
+use Seblhaire\MenuAndTabUtils\Facades\MenuUtils;
 
 use App\Models\Tablecontent;
 use App\Utils\Countries;
 
 use Carbon\Carbon;
-use Seblhaire\DateRangePickerHelper\DateRangePickerHelper;
+use Seblhaire\DateRangePickerHelper\Facades\DateRangePickerHelper;
 use App\Http\Requests\TablebuilderGetRequest;
 use App\Http\Requests\TablebuilderPostRequest;
 
@@ -23,7 +23,7 @@ class TablebuilderController extends Controller
    */
   public function index(TablebuilderGetRequest $request, $type = 'dynamic')
   {
-    dd($request->validated());
+    //dd($request->validated());
     $datepicker = null;
     if ($type == 'dynamic'){
       // Fist table: contains every column type. Retrieves data from a database contained in memory

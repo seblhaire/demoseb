@@ -4,8 +4,8 @@ namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
-use  Seblhaire\TableBuilder\TableGetParamsRule;
-use Seblhaire\TableBuilder\TableDataBuilderRequest;
+use Seblhaire\TableBuilder\Rules\TableGetParamsRule;
+use Seblhaire\TableBuilder\Requests\TableDataBuilderRequest;
 
 class TablebuilderGetRequest extends TableDataBuilderRequest
 {

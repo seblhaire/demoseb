@@ -37,6 +37,7 @@ Route::get('/specialauth', [HomeController::class, 'specialauth'])->name('specia
 
 Route::post('/tablebuilder/loadtab', [TablebuilderController::class, 'loadTable'])->name('tableload');
 Route::post('/tablebuilder/loadtab2', [TablebuilderController::class, 'loadTable2'])->name('tableload2');
+Route::post('/tablebuilder/loadtab3', [TablebuilderController::class, 'loadTable3'])->name('tableload3');
 Route::post('/fileupload2', [FileUploadController::class, 'processFile'])->name('fileupload2');
 Route::post('/fileupload', [FileUploadController::class, 'index'])->name('fileupload');
 Route::post('/deletefile', [FileUploadController::class, 'delete'])->name('filedelete');
@@ -48,3 +49,6 @@ Route::post('/formsbootstrap/filldata', [FormsbootstrapController::class, 'filld
 Route::post('/formsbootstrap/checkoldpass', [FormsbootstrapController::class, 'checkoldpass'])->name('formsbootstrap_checkoldpass');
 
 Route::redirect('/sebastien', '/');
+Route::fallback(function () {
+	return redirect()->route('home');
+});

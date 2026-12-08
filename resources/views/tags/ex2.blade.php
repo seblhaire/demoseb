@@ -68,7 +68,6 @@ Here is the result printed in your page:</p>
 $('#fakeform').on('submit', function(e){ e.preventDefault();});
 {!! $tagszone->printAcCallback() !!}
 @endsection
-</div>
 @section('docreadyjs')
 {!! $tagszone->printTagInputInit() !!}
 {!! $tagszone->printAddToList("[{id:'CH', taglabel:'CH: Switzerland'},{id:'FR', taglabel:'FR: France'},{id:'GD', taglabel:'GD: Groland', tagclass:'bg-danger'}]")!!};

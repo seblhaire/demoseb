@@ -1,11 +1,3 @@
-@php
-$editor = Form::bsEditor([
-  'id' => 'text', //id of field submitted by form
-  'labeltext' => 'Text', //label
-  'value' => $content, // default content displayed in editor, html code
-  'configvar' => 'editorConfig' // refers to above-defined js variable
-]);
-@endphp
 @extends('layout')
 
 @section('title', $title)
@@ -19,6 +11,14 @@ $editor = Form::bsEditor([
       <h3>{{ $title }}</h3>
       @include('formsbootstrap.lead')
 <h3>Editor</h3>
+@php
+$editor = Form::bsEditor([
+  'id' => 'text', //id of field submitted by form
+  'labeltext' => 'Text', //label
+  'value' => $content, // default content displayed in editor, html code
+  'configvar' => 'editorConfig' // refers to above-defined js variable
+]);
+@endphp
 {!! Form::bsOpen(['id' => 'form_editor', 'action' => route('formsbootstrap_processform'), 'ajaxcallback' => 'processform']) !!}
 {!! $editor !!}
 {!! Form::bsClose() !!}

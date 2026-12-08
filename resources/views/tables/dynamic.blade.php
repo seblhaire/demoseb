@@ -14,12 +14,10 @@
 <h4>Dynamic table</h4>
 <br/><br/>
 {!! $oTable->printDiv() !!}
-<div id="tabtest_filters" class="TableInputFilters">
-    <button type="button" class="btn btn-secondary" onclick="function(e){ {!! $oTable->buildAction('multiselect') !!} }"> 
-        <em class="fas fa-search"></em> Test multiselect
-    </button><br/><br/>
-    {!! $datepicker->printTags() !!}
-</div>
+<br/>
+<button type="button" class="btn btn-secondary" id="multiselectbtn">
+    <em class="fas fa-search"></em> Test multiselect
+</button>
 <br/><br/>
 <h4>Implementation</h4>
 <p>In the code, some values are printed with Javascript command <code>console.log(data)</code>. Open developper console with <kbd>F12</kbd>, then click tab "Console"</p>
@@ -27,93 +25,88 @@
 <pre>
 <code>
 // init table object
-$oTable = TableBuilderHelper::initTable(
-    'tabtest', //table id
-    route("tableload"), // route of table loader
-    array( //options
-    'buttons' => [ //buttons below table
-        [
-            'id' => 'toto', //button id
-            'em' => 'fas fa-search', //button icon
-            'action' => "multiselect", //js action triggered
-            'text' => 'Test multselect' // button test
-        ]
-    ]5    'itemsperpage' => 20, //default elements per page
-    'eltsPerPageChngCallback' => 'eltspagechanged', // js function triggered when elements per page changed
-    'aftertableload' => 'aftertableload', // js function: callback after table load
-));
+$oTable = TableBuilderHelper::initTable('tabtest', route("tableload"), array(
+  'itemsperpage' => 20,
+  'eltsPerPageChngCallback' => 'eltspagechanged', // js function triggered when elements per page changed
+  'aftertableload' => 'aftertableload', // js function: callback after table load
+  'customprintdatacard' => 'cardcontent', // js callback function to build card
+  'addselectline' => true, // add checkbox to select whole line and apply actions
+  'usetrigger' => true, // use trigger to mark lines
+), $request);
 // add columns
 $oTable->addColumn(TableBuilderHelper::initColumn('numeric', 'id', array(
-    'title' => 'Id',
-    'completetitle' => 'Employee id',
-    'sortable' => true
+  'title' => 'Id',
+  'completetitle' => 'Employee id',
+  'sortable' => true,
+  'cardcontentclass' => 'boldcarditem'
 )));
 $oTable->addColumn(TableBuilderHelper::initColumn('data', 'lastname', array(
-    'title' => 'Last name',
-    'sortable' => true,
-    'defaultOrder' => 'asc',
-    'customAsc' => 'lastname:asc;firstname:asc', // sort columns
-    'customDesc' => 'lastname:desc;firstname:desc'
+  'title' => 'Last name',
+  'sortable' => true,
+  'defaultOrder' => 'asc',
+  'customAsc' => 'lastname:asc;firstname:asc', // sort columns
+  'customDesc' => 'lastname:desc;firstname:desc'
 )));
 $oTable->addColumn(TableBuilderHelper::initColumn('data', 'firstname', array(
-    'title' => 'First name'
+  'title' => 'First name'
 )));
 $oTable->addColumn(TableBuilderHelper::initColumn('date', 'birthday', array(
-    'title' => 'Birth date',
-    'format' => "yyyy-MM-ss", // date format in Luxon format
-    'sortable' => true
+  'title' => 'Birth date',
+  'format' => "yyyy-MM-dd", // date format in moment.js format
+  'sortable' => true
 )));
 $oTable->addColumn(TableBuilderHelper::initColumn('image', 'avatar', array(
-    'title' => 'Avatar',
-    'tag' => 'img'
+  'title' => 'Avatar',
+  'tag' => 'img',
+  'imgclass' => 'avatar',
 )));
 $oTable->addColumn(TableBuilderHelper::initColumn('mail', 'email', array(
-    'title' => 'Email',
-    'sortable' => true
+  'title' => 'Email',
+  'sortable' => true
 )));
 $oTable->addColumn(TableBuilderHelper::initColumn('link', 'homepage', array(
-    'title' => 'Homepage',
-    'sortable' => true
+  'title' => 'Homepage',
+  'sortable' => true
 )));
 $oTable->addColumn(TableBuilderHelper::initColumn('numeric', 'wage', array(
-    'title' => 'Wages',
-    'decimals' => 2,
-    'thousandsep' => "'",
-    'currency' => '$',
-    'currencyposafter' => false, //currency symbol before amount
-    'decimalsep' => '.'
+  'title' => 'Wages',
+  'decimals' => 2,
+  'thousandsep' => "'",
+  'currency' => '€',
+  'currencyposafter' => false, //currency symbol before amount
+  'decimalsep' => '.'
 )));
 $oTable->addColumn(TableBuilderHelper::initColumn('status', 'hasparking', array(
-    'title' => 'Parking?',
-    'completetitle' => 'Rents a parking space', // on hover
-    'aIcons' => array(
-        "0" => array( // column value corresponding to icon
-            'class' => 'fas fa-square', //icon displayed
-            'title' => 'no',
-            'style' => 'color:red'
-        ),
-        "1" => array(
-            'class' => 'fas fa-square',
-            'title' => 'yes',
-            'style' => 'color:green'
-        )
-    )
+  'title' => 'Parking?',
+  'completetitle' => 'Rents a parking space',
+  'aIcons' => array(
+      "0" => array( // column value corresponding to icon
+          'class' => 'fas fa-square',
+          'title' => 'no',
+          'style' => 'color:red'
+      ),
+      "1" => array(
+          'class' => 'fas fa-square',
+          'title' => 'yes',
+          'style' => 'color:green'
+      )
+  )
 )));
 $oTable->addColumn(TableBuilderHelper::initColumn('checkbox', 'selected', array(
-    'title' => 'HO',
-    'completetitle' => 'Home office ?',
-    'action' => 'checkboxclick' // js action triggered when cicking checkbox
+  'title' => 'HO',
+  'completetitle' => 'Home office ?',
+  'action' => 'checkboxclick' // js action triggered when cicking checkbox
 )));
 // actions
 $oTable->addColumn(TableBuilderHelper::initColumn('action', 'actions', array(
-    'title' => 'Actions',
-    'actions' => array(
-        [
-            'em' => 'far fa-edit', // action icon
-            'text' => 'Edit',
-            'js' => "edit" // function called when clicked
-        ]
-    )
+  'actions' => array(
+      [
+          'em' => 'far fa-edit',
+          'text' => 'Edit',
+          'js' => "edit"
+      ], 
+      ['em' => 'fa fa-trash', 'text' => 'Effacer', 'js' => "del"]
+  )
 )));
 return view('template', ['oTable' => $oTable]);
 </code>
@@ -126,7 +119,7 @@ return view('template', ['oTable' => $oTable]);
 <p>Controller method for data:</p>
 <pre>
 <code>
-public function loadTable(Request $request)
+public function loadTable(App\Http\Requests\TablebuilderPostRequest $request)
 {
   $test = new Tablecontent(); // inits database
   $oTable = TableBuilderHelper::initDataBuilder($request); // init table data builder object
@@ -147,15 +140,14 @@ public function loadTable(Request $request)
       ]); // dummy example function to issue true or false
       return $collection->random();
   });
-  /* DISABLED
-  adds a field to data to set certain data line in red
+  //adds a field to data to set certain data line in red
   $oTable->addMethodToDisplay(config('tablebuilder.table.rowcontextualtrigger'), function ($user) {
       // set a special color for row where user has a big wage
       if ($user->wage > 13000) {
-          return 'table-danger';
+          return 'highlight-table';
       }
       return '';
-  });*/
+  });
   // Adds a footer after table data, for example global figures, totals etc
   $oTable->setFooter('Total lines: ' . $test->count());
   // return data for table
@@ -223,15 +215,8 @@ var cardcontent = function(data, tableobject, lineindex, trigger){
     let card = $('<div/>').addClass(tableobject.options.cardcol).append(cardcontent);
     return card;
 }
-var doParams = function(){
-    pars = {
-        'startdate' : $('#tableCal-hidden-startdate').val(),
-        'enddate' : $('#tableCal-hidden-enddate').val(),
-    }
-    return pars;
-}
 @endsection
 @section('docreadyjs')
 {!! $oTable->printJsInit() !!}
-{!! $datepicker->printInitJs() !!}
+$('#multiselectbtn').on('click',  function(e){ {!! $oTable->buildAction('multiselect') !!} });
 @endsection

@@ -41,7 +41,7 @@ return view('template', ['oTable' => $oTable]);
 <p>Controller method for data:</p>
 <pre>
 <code>
-public function loadTable2(Request $request)
+public function loadTable2(Seblhaire\TableBuilder\Requests\TableDataBuilderRequest $request)
 {
     $oTable = TableBuilderHelper::initDataBuilder($request);
     // gets static data and builds datas

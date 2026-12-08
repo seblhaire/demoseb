@@ -21,7 +21,8 @@
 <code>
 $oTable = TableBuilderHelper::initTable('tabtest3', route("tableload2"), array(
     'itemsperpage' => 0,
-    'searchable' => false
+    'searchable' => false,
+    'showcardmode' => false,
 ));
 $oTable->addColumn(TableBuilderHelper::initColumn('data', 'country', array(
     'title' => 'Country'
@@ -40,7 +41,7 @@ return view('template', ['oTable' => $oTable]);
 <p>Controller method for data:</p>
 <pre>
 <code>
-public function loadTable2(Request $request)
+public function loadTable2(Seblhaire\TableBuilder\Requests\TableDataBuilderRequest $request)
 {
     $oTable = TableBuilderHelper::initDataBuilder($request);
     // gets static data and builds datas

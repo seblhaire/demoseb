@@ -124,6 +124,6 @@ address{
 .card-title .avatar {
     float:right;
 }
-.highlight-table {
-    background-color: var(--bs-danger-bg-subtle)
+.highlight-table td {
+    background-color: #ff0000 !important; 
 }

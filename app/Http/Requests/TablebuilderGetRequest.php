@@ -2,26 +2,46 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Contracts\Validation\ValidationRule;
-use Illuminate\Foundation\Http\FormRequest;
-use Seblhaire\TableBuilder\Rules\TableGetParamsRule;
-use Seblhaire\TableBuilder\Requests\TableDataBuilderRequest;
+use Seblhaire\TableBuilder\Requests\TableDataBuilderGetRequest;
+use Illuminate\Contracts\Validation\Validator;
+use Illuminate\Validation\ValidationException;
 
-class TablebuilderGetRequest extends TableDataBuilderRequest
+class TablebuilderGetRequest extends TableDataBuilderGetRequest
 {
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array<string, ValidationRule|array<mixed>|string>
-     */
+    public $tableNames = [
+        'tabtest', 
+        'tab2'
+    ];
+
+    public $additionalParams = [
+        'startdate' => 'string|date',
+        'enddate' => 'string|date',
+    ];
+/*
     public function rules(): array
     {
-        $rules = [config('tablebuilder.table.getattribute') => ['sometimes', new TableGetParamsRule(['tabtest' => [
-                    'startdate' => 'string|date',
-                    'enddate' => 'string|date',
-                ]
-            ])
-        ]];   
-        return $rules;    
+        // Voir ce qui est soumis
+        //dd($this->all());
+        return array_merge(parent::rules(), [
+
+            'dummy' => 'string'
+        ]);
+    }
+
+
+    public function failedValidation(Validator $validator)
+    {
+        throw new ValidationException(
+            $validator,
+            response()->json([
+                'message' => $validator->errors()->first(),
+                'errors' => $validator->errors(),
+            ], 422)
+        );
+    }*/
+
+    public function redirect()
+    {
+        return route('tablebuilder');
     }
 }

@@ -125,7 +125,7 @@ class UploaderController extends Controller
         );
         break;
         default:
-          $uploader = null;
+          return redirect()->route('uploader', ['type' => 'simple']);
     }
     $sidemenu = MenuUtils::init('uploader-menu', [
       'ulclass' => 'nav flex-column sidemenu',

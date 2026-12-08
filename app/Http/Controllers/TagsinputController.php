@@ -39,6 +39,8 @@ class TagsinputController extends Controller
           'tagclass' => 'bg-success', // change badge style
         ]
       );
+    } else {
+      return redirect()->route('tagsinput', ['type' => 'ex1']);
     }
     $sidemenu = $sidemenu = MenuUtils::init('tagsinput-menu', [
       'ulclass' => 'nav flex-column sidemenu',

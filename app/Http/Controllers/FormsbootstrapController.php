@@ -14,6 +14,9 @@ use Seblhaire\Formsbootstrap\Facades\FormFacade as Form;
 class FormsbootstrapController extends Controller
 {
   public function index($type = 'form'){
+    if (!in_array($type, ['form', 'hidden', 'text', 'email', 'password', 'textarea', 'select', 'checkbox', 'colorpicker', 'range', 'editor','complete'])){
+      return redirect()->route('formsbootstrap', ['type' => 'form']);
+    }
     $today = new Carbon;
     $calId = 'date';
     //$initsingle = $today->format(config('daterangepickerhelper.default.carboninputdate')); // init date for input where result is displayed

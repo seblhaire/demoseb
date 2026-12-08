@@ -20,15 +20,18 @@ class PaginatorController extends Controller
     * @return View                [description]
     */
     public function index($paginatortype = 'classic', $param1 = null, $param2 = null){
+
         $route = 'paginator'; //route to be used in paginators
         switch($paginatortype){
             case 'classic' :
+                $max = 11;
                 if (is_null($param1)) $param1 = 1; // default value
+                if ($param1 > $max) return redirect()->route('paginator', ['paginatortype' => $paginatortype, 'param1' => 1]);
                 $paginator2 = null; // only one paginator used
                 $title = "Bootstrap Paginator (classical)";
                 $title2 = 'Page ' . $param1;
                 $options = [
-                  'nbpages' => 11, //usually depends on data retrieved in database
+                  'nbpages' => $max, //usually depends on data retrieved in database
                   'pageparam' => 'param1', // matches page parameter to actual route parameter. If your route uses config('bootstrappaginator.pageparam) ('page'), you dont need to set this value
                   'params' => [
                     'paginatortype' => 'classic' // additional parameter to be used to build route
@@ -45,6 +48,7 @@ class PaginatorController extends Controller
                 $initial = is_null($param1) ?
                     config('bootstrappaginator.valueforall') : // this value is translation key paginator.all that you need to modify yourself
                       $param1;
+                if (!preg_match('/^(all|[A-Z])$/', $initial)) return redirect()->route('paginator', ['paginatortype' => $paginatortype, 'param1' => 'all']);
                 $paginator2 = null;
                 $title = "Bootstrap Paginator (alpha)";
                 $title2 = 'Page ' . $initial;
@@ -57,15 +61,20 @@ class PaginatorController extends Controller
                 break;
             case 'combi' :
                 // this case combines both paginators in same page. See comments above
+                $max = 4;
                 $initial = is_null($param1) ? config('bootstrappaginator.valueforall') : $param1;
-                $page = is_null($param2) ? 1 : $param2;
+                if (!preg_match('/^(all|[A-Z])$/', $initial)) return redirect()->route('paginator', ['paginatortype' => $paginatortype, 'param1' => 'all']);
+                $page = (is_null($param2) || !is_numeric($param2)) ? 1 : $param2;
+                if ($param2 > $max) return redirect()->route('paginator', ['paginatortype' => $paginatortype, 'param1' => $initial, 'param2' => 1]);
                 $optionalpha = ['type' => 'alpha', 'initialparam' => 'param1', 'params' => ['paginatortype' => 'combi']];
-                $options = ['nbpages' => 4, 'pageparam' => 'param2', 'params' => ['paginatortype' => 'combi', 'param1' => $initial]];
+                $options = ['nbpages' => $max, 'pageparam' => 'param2', 'params' => ['paginatortype' => 'combi', 'param1' => $initial]];
                 $paginator = BootstrapPaginator::init($page, $route, $options);
                 $paginator2 = BootstrapPaginator::init($initial, $route, $optionalpha);
                 $title = "Bootstrap Paginator (combi)";
                 $title2 = 'Page ' . $initial . ' ' . $page;
                 break;
+            default:
+                return redirect()->route('paginator', ['paginatortype' => 'classic', 'param1' => 1]);
         }
         $sidemenu = MenuUtils::init('paginator-menu', [
           'ulclass' => 'nav flex-column sidemenu',

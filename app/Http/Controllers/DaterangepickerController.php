@@ -160,6 +160,8 @@ class DaterangepickerController extends Controller
             'apply.daterangepicker' => "displayhiddeninputs();"
           ], $time));
           break;
+        default :
+          return redirect()->route('daterangepicker', ['type' => 'simple']);
     }
     $sidemenu = MenuUtils::init('daterangepicker-menu', [ //see MenuUtilsController for details
       'ulclass' => 'nav flex-column sidemenu',

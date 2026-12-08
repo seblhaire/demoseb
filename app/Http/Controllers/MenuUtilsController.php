@@ -227,6 +227,8 @@ class MenuUtilsController extends Controller
           ],
         ]
       ]);
+    } else {
+      return redirect()->route('menuutils', ['type' => 'simplenav']);
     }
     $sidemenu = MenuUtils::init('menuutils-menu', [
       'ulclass' => 'nav flex-column sidemenu',
